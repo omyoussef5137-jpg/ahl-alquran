@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دردشة أكاديمية أهل القرآن</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fbf8ef;color:#052e24;height:100dvh;display:flex;flex-direction:column}
+header{background:#064e3b;color:#fde68a;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header b{flex:1}
+input,select,button,a.b{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #a7f3d0}
+button,a.b{background:#065f46;color:#fde68a;font-weight:700;text-decoration:none;border:0}
+main{flex:1;overflow:auto;padding:12px}#auth{max-width:340px;margin:auto;display:grid;gap:8px}
+.m{background:#fff;border:1px solid #d1fae5;border-radius:14px;padding:8px 12px;margin:6px 0;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.m.me{background:#d1fae5;margin-inline-start:auto}.m small{display:block;color:#92400e;font-weight:700}
+.m button{padding:2px 8px;margin-top:4px;background:#b91c1c;font-size:12px}
+footer{display:flex;gap:6px;padding:8px}footer input{flex:1;min-width:0}[hidden]{display:none!important}
+.m img{display:block;max-width:100%;border-radius:10px}.m audio{display:block;max-width:100%}.q{border-inline-start:3px solid #059669;padding-inline-start:6px;font-size:12px;color:#475569}.m .r{background:#065f46;margin-inline-end:4px}#rep{padding:4px 10px;background:#ecfdf5;font-size:13px;cursor:pointer}
+#call{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}#call iframe{flex:1;border:0;width:100%}#call div{display:flex;gap:6px;padding:6px}
+</style></head><body>
+<div id="call" hidden><div><button id="end">✕ خروج من الحلقة</button><a class="b" id="tab" target="_blank" rel="noopener">لو مش ظاهرة: افتحيها هنا</a></div><iframe id="frame" allow="camera; microphone; display-capture; autoplay; fullscreen"></iframe></div>
+<header><button id="start" hidden style="display:none">📞</button><b>💬 دردشة أهل القرآن</b><a class="b" href="index.html">الموقع</a><button id="out" hidden>خروج</button>
+<select id="room" hidden></select><a class="b" id="live" target="_blank" rel="noopener" hidden>🎙️ دخول الحلقة</a></header>
+<main id="main"><div id="auth"><input id="nm" placeholder="الاسم (للحساب الجديد)" maxlength="40"><input id="em" type="email" placeholder="الإيميل" dir="ltr"><input id="pw" type="password" placeholder="كلمة السر (6 على الأقل)" dir="ltr"><button id="in">دخول</button><button id="up">حساب جديد</button></div>
+<p id="note" style="text-align:center"></p><div id="pending"></div><div id="msgs"></div></main>
+<div id="rep" hidden></div><footer id="bar" hidden><button id="pic" title="صورة">📷</button><button id="mic" title="رسالة صوتية">🎤</button><input id="file" type="file" accept="image/*" hidden><input id="txt" placeholder="اكتبي رسالتك..." maxlength="1000"><button id="send">إرسال</button></footer>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const {initializeApp}=await import(V+'app.js'), A=await import(V+'auth.js'), F=await import(V+'firestore.js');
+const app=initializeApp({apiKey:"AIzaSyBDm1HG4UE6OzJn9g3N8a9hECRqSnbSWug",authDomain:"ahl-alquran-academy.firebaseapp.com",projectId:"ahl-alquran-academy",storageBucket:"ahl-alquran-academy.firebasestorage.app",messagingSenderId:"369851561759",appId:"1:369851561759:web:35e811b8620941c300a22a"}), auth=A.getAuth(app), db=F.getFirestore(app), UID='9mw7E0NxxIfWitYGOKdihDMxyoD2';
+const $=i=>document.getElementById(i);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const note=t=>$('note').textContent=t, fail=e=>{console.error(e);note('حصل خطأ: '+(e.code||e.message))};
+let me,myName,subs=[],msgSub,links={},newName='';
+const stop=()=>{subs.forEach(s=>s());subs=[];msgSub&&msgSub();msgSub=null};
+$('in').onclick=()=>A.signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value).catch(fail);
+$('up').onclick=()=>{newName=$('nm').value.trim();if(!newName)return note('اكتبي الاسم الأول');
+  A.createUserWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value).then(c=>F.setDoc(F.doc(db,'members',c.user.uid),{name:newName,approved:false})).catch(fail)};
+$('out').onclick=()=>A.signOut(auth);
+function chat(){
+  $('room').hidden=$('bar').hidden=false; note('');
+  subs.push(F.onSnapshot(F.collection(db,'maqari'),s=>{
+    const cur=$('room').value||'general'; links={};
+    $('room').replaceChildren(new Option('المجلس العام','general'));
+    s.forEach(d=>{const x=d.data();links[d.id]=x.link||x.url;$('room').add(new Option(x.name||x.title||'حلقة',d.id))});
+    $('room').value=cur in links?cur:'general'; open();
+  },fail));
+}
+function open(){
+  const r=$('room').value, l=links[r];
+  $('live').hidden=!/^https:\/\//.test(l||''); if(!$('live').hidden)$('live').href=l;
+  msgSub&&msgSub(); setReply(null);
+  const shown=new Map(); $('msgs').replaceChildren();
+  msgSub=F.onSnapshot(F.query(F.collection(db,'rooms',r,'messages'),F.orderBy('at'),F.limitToLast(60)),s=>{
+    const atEnd=$('main').scrollHeight-$('main').scrollTop-$('main').clientHeight<150||!shown.size;
+    $('msgs').replaceChildren(...s.docs.map(d=>{if(!shown.has(d.id))shown.set(d.id,bubble(d));return shown.get(d.id)}));
+    if(atEnd)$('main').scrollTop=$('main').scrollHeight;
+  },fail);
+}
+function bubble(d){
+  const x=d.data(), m=el('div','',x.uid===me?'m me':'m');
+  m.append(el('small',x.name));
+  if(x.reply)m.append(el('div',x.reply,'q'));
+  if(x.img?.startsWith('data:image/')){const i=el('img','');i.src=x.img;m.append(i)}
+  if(x.audio?.startsWith('data:audio/')){const au=el('audio','');au.controls=true;au.src=x.audio;m.append(au)}
+  if(x.text){const t=el('div','');
+    x.text.split(/(https:\/\/[^\s]+)/).forEach((s,i)=>{if(i%2){const a=el('a',s);a.href=s;a.target='_blank';a.rel='noopener noreferrer';t.append(a)}else t.append(s)});
+    m.append(t)}
+  if(x.uid===UID&&/^[a-f0-9-]{36}$/.test(x.live||'')){const j=el('button','🎙️ انضمي للحلقة','r');j.onclick=()=>join(x.live);m.append(j)}
+  const rp=el('button','↩ رد','r'); rp.onclick=()=>setReply(x.name+': '+(x.text||(x.audio?'🎤 رسالة صوتية':'📷 صورة')).slice(0,60)); m.append(rp);
+  if(me===UID){const b=el('button','حذف');b.onclick=()=>F.deleteDoc(d.ref).catch(fail);m.append(b)}
+  return m;
+}
+let reply=null;
+function setReply(t){reply=t;$('rep').hidden=!t;$('rep').textContent=t?'↩ '+t+'  ✕':''}
+$('rep').onclick=()=>setReply(null);
+$('room').onchange=open;
+function join(key){
+  const url='https://sfu.mirotalk.com/join?room=ahlquran-'+key+'&name='+encodeURIComponent(myName)+'&audio=1&video=0&screen=0&notify=0';
+  $('frame').src=$('tab').href=url; $('call').hidden=false;
+}
+const hang=()=>{$('call').hidden=true;$('frame').src='about:blank'};
+$('end').onclick=hang;
+$('start').onclick=()=>{const key=crypto.randomUUID();post({text:'📞 بدأت الحلقة المباشرة',live:key});join(key)};
+const post=(extra,room=$('room').value)=>{
+  const data={uid:me,name:myName,text:'',at:F.serverTimestamp(),...extra}; if(reply)data.reply=reply; setReply(null);
+  F.addDoc(F.collection(db,'rooms',room,'messages'),data).catch(fail);
+  setTimeout(()=>$('main').scrollTop=$('main').scrollHeight,100);
+};
+const send=()=>{const t=$('txt').value.trim();if(!t)return;$('txt').value='';post({text:t})};
+$('send').onclick=send; $('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
+$('pic').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const f=$('file').files[0]; $('file').value=''; if(!f)return; const room=$('room').value;
+  try{
+    const bm=await createImageBitmap(f), k=Math.min(1,1000/Math.max(bm.width,bm.height)), c=document.createElement('canvas');
+    c.width=bm.width*k; c.height=bm.height*k; c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const url=c.toDataURL('image/jpeg',.7);
+    if(url.length>700000)return note('الصورة كبيرة جداً');
+    post({img:url},room);
+  }catch(e){note('تعذر فتح الصورة')}
+};
+let rec,timer;
+$('mic').onclick=async()=>{
+  if(rec){rec.stop();return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true}), room=$('room').value, parts=[];
+    const opt={audioBitsPerSecond:32000}; if(MediaRecorder.isTypeSupported('audio/mp4'))opt.mimeType='audio/mp4';
+    rec=new MediaRecorder(stream,opt); rec.ondataavailable=e=>parts.push(e.data);
+    rec.onstop=()=>{
+      clearTimeout(timer); stream.getTracks().forEach(t=>t.stop()); $('mic').textContent='🎤'; note('');
+      const type=rec.mimeType.split(';')[0]||'audio/webm'; rec=null;
+      const rd=new FileReader(); rd.onload=()=>rd.result.length>700000?note('التسجيل طويل جداً'):me&&post({audio:rd.result},room);
+      rd.readAsDataURL(new Blob(parts,{type}));
+    };
+    rec.start(); $('mic').textContent='⏹️'; note('بيسجل... اضغطي ⏹️ للإرسال (أقصى مدة دقيقة)');
+    timer=setTimeout(()=>rec&&rec.stop(),60000);
+  }catch(e){note('اسمحي للمتصفح باستخدام المايك')}
+};
+A.onAuthStateChanged(auth,u=>{
+  stop(); hang(); $('start').hidden=true; me=u?.uid; $('auth').hidden=!!u; $('out').hidden=!u;
+  $('room').hidden=$('bar').hidden=$('live').hidden=true; $('msgs').replaceChildren(); $('pending').replaceChildren(); note('');
+  if(!u)return;
+  if(me===UID){myName='المعلمة';$('start').hidden=false;chat();
+    subs.push(F.onSnapshot(F.collection(db,'members'),s=>$('pending').replaceChildren(...s.docs.filter(d=>!d.data().approved).map(d=>{
+      const p=el('p','طلب انضمام: '+d.data().name+' '), ok=el('button','قبول'), no=el('button','رفض');
+      ok.onclick=()=>F.updateDoc(d.ref,{approved:true}).catch(fail); no.onclick=()=>F.deleteDoc(d.ref).catch(fail);
+      p.append(ok,' ',no);return p})),fail));
+    return;}
+  let joined=false;
+  subs.push(F.onSnapshot(F.doc(db,'members',me),d=>{
+    const x=d.data();
+    if(x?.approved){myName=x.name;if(!joined){joined=true;chat()}}
+    else note(x?'طلبك وصل، استني موافقة المعلمة 🌸':'الحساب لسه متسجلش كطالبة، كلمي المعلمة');
+  },fail));
+});
+</script></body></html>
