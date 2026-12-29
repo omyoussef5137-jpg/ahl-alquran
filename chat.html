@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دردشة أكاديمية أهل القرآن</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fbf8ef;color:#052e24;height:100dvh;display:flex;flex-direction:column}
+header{background:#064e3b;color:#fde68a;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}header b{flex:1}
+input,select,button,a.b{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #a7f3d0}
+button,a.b{background:#065f46;color:#fde68a;font-weight:700;text-decoration:none;border:0}
+main{flex:1;overflow:auto;padding:12px}#auth{max-width:340px;margin:auto;display:grid;gap:8px}
+.m{background:#fff;border:1px solid #d1fae5;border-radius:14px;padding:8px 12px;margin:6px 0;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.m.me{background:#d1fae5;margin-inline-start:auto}.m small{display:block;color:#92400e;font-weight:700}
+.m button{padding:2px 8px;margin-top:4px;background:#b91c1c;font-size:12px}
+footer{display:flex;gap:6px;padding:8px}footer input{flex:1;min-width:0}[hidden]{display:none!important}
+</style></head><body>
+<header><b>💬 دردشة أهل القرآن</b><a class="b" href="index.html">الموقع</a><button id="out" hidden>خروج</button>
+<select id="room" hidden></select><a class="b" id="live" target="_blank" rel="noopener" hidden>🎙️ دخول الحلقة</a></header>
+<main id="main"><div id="auth"><input id="nm" placeholder="الاسم (للحساب الجديد)" maxlength="40"><input id="em" type="email" placeholder="الإيميل" dir="ltr"><input id="pw" type="password" placeholder="كلمة السر (6 على الأقل)" dir="ltr"><button id="in">دخول</button><button id="up">حساب جديد</button></div>
+<p id="note" style="text-align:center"></p><div id="pending"></div><div id="msgs"></div></main>
+<footer id="bar" hidden><input id="txt" placeholder="اكتبي رسالتك..." maxlength="1000"><button id="send">إرسال</button></footer>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const {initializeApp}=await import(V+'app.js'), A=await import(V+'auth.js'), F=await import(V+'firestore.js');
+const app=initializeApp({apiKey:"AIzaSyBDm1HG4UE6OzJn9g3N8a9hECRqSnbSWug",authDomain:"ahl-alquran-academy.firebaseapp.com",projectId:"ahl-alquran-academy",storageBucket:"ahl-alquran-academy.firebasestorage.app",messagingSenderId:"369851561759",appId:"1:369851561759:web:35e811b8620941c300a22a"}), auth=A.getAuth(app), db=F.getFirestore(app), UID='9mw7E0NxxIfWitYGOKdihDMxyoD2';
+const $=i=>document.getElementById(i);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const note=t=>$('note').textContent=t, fail=e=>{console.error(e);note('حصل خطأ: '+(e.code||e.message))};
+let me,myName,subs=[],msgSub,links={},newName='';
+const stop=()=>{subs.forEach(s=>s());subs=[];msgSub&&msgSub();msgSub=null};
+$('in').onclick=()=>A.signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value).catch(fail);
+$('up').onclick=()=>{newName=$('nm').value.trim();if(!newName)return note('اكتبي الاسم الأول');
+  A.createUserWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value).then(c=>F.setDoc(F.doc(db,'members',c.user.uid),{name:newName,approved:false})).catch(fail)};
+$('out').onclick=()=>A.signOut(auth);
+function chat(){
+  $('room').hidden=$('bar').hidden=false; note('');
+  subs.push(F.onSnapshot(F.collection(db,'maqari'),s=>{
+    const cur=$('room').value||'general'; links={};
+    $('room').replaceChildren(new Option('المجلس العام','general'));
+    s.forEach(d=>{const x=d.data();links[d.id]=x.link||x.url;$('room').add(new Option(x.name||x.title||'حلقة',d.id))});
+    $('room').value=cur in links?cur:'general'; open();
+  },fail));
+}
+function open(){
+  const r=$('room').value, l=links[r];
+  $('live').hidden=!/^https:\/\//.test(l||''); if(!$('live').hidden)$('live').href=l;
+  msgSub&&msgSub();
+  msgSub=F.onSnapshot(F.query(F.collection(db,'rooms',r,'messages'),F.orderBy('at'),F.limitToLast(200)),s=>{
+    $('msgs').replaceChildren(...s.docs.map(d=>{const x=d.data(), m=el('div','',x.uid===me?'m me':'m');
+      m.append(el('small',x.name),el('div',x.text));
+      if(me===UID){const b=el('button','حذف');b.onclick=()=>F.deleteDoc(d.ref).catch(fail);m.append(b)}
+      return m}));
+    $('main').scrollTop=$('main').scrollHeight;
+  },fail);
+}
+$('room').onchange=open;
+const send=()=>{const t=$('txt').value.trim();if(!t)return;$('txt').value='';
+  F.addDoc(F.collection(db,'rooms',$('room').value,'messages'),{uid:me,name:myName,text:t,at:F.serverTimestamp()}).catch(fail)};
+$('send').onclick=send; $('txt').onkeydown=e=>e.key==='Enter'&&send();
+A.onAuthStateChanged(auth,u=>{
+  stop(); me=u?.uid; $('auth').hidden=!!u; $('out').hidden=!u;
+  $('room').hidden=$('bar').hidden=$('live').hidden=true; $('msgs').replaceChildren(); $('pending').replaceChildren(); note('');
+  if(!u)return;
+  if(me===UID){myName='المعلمة';chat();
+    subs.push(F.onSnapshot(F.collection(db,'members'),s=>$('pending').replaceChildren(...s.docs.filter(d=>!d.data().approved).map(d=>{
+      const p=el('p','طلب انضمام: '+d.data().name+' '), ok=el('button','قبول'), no=el('button','رفض');
+      ok.onclick=()=>F.updateDoc(d.ref,{approved:true}).catch(fail); no.onclick=()=>F.deleteDoc(d.ref).catch(fail);
+      p.append(ok,' ',no);return p})),fail));
+    return;}
+  let joined=false;
+  subs.push(F.onSnapshot(F.doc(db,'members',me),d=>{
+    const x=d.data();
+    if(x?.approved){myName=x.name;if(!joined){joined=true;chat()}}
+    else note(x?'طلبك وصل، استني موافقة المعلمة 🌸':'الحساب لسه متسجلش كطالبة، كلمي المعلمة');
+  },fail));
+});
+</script></body></html>
