@@ -9,12 +9,15 @@ main{flex:1;overflow:auto;padding:12px}#auth{max-width:340px;margin:auto;display
 .m{background:#fff;border:1px solid #d1fae5;border-radius:14px;padding:8px 12px;margin:6px 0;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.m.me{background:#d1fae5;margin-inline-start:auto}.m small{display:block;color:#92400e;font-weight:700}
 .m button{padding:2px 8px;margin-top:4px;background:#b91c1c;font-size:12px}
 footer{display:flex;gap:6px;padding:8px}footer input{flex:1;min-width:0}[hidden]{display:none!important}
+.m img{display:block;max-width:100%;border-radius:10px}.m audio{display:block;max-width:100%}.q{border-inline-start:3px solid #059669;padding-inline-start:6px;font-size:12px;color:#475569}.m .r{background:#065f46;margin-inline-end:4px}#rep{padding:4px 10px;background:#ecfdf5;font-size:13px;cursor:pointer}
+#call{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}#call iframe{flex:1;border:0;width:100%}#call div{display:flex;gap:6px;padding:6px}
 </style></head><body>
-<header><b>💬 دردشة أهل القرآن</b><a class="b" href="index.html">الموقع</a><button id="out" hidden>خروج</button>
+<div id="call" hidden><div><button id="end">✕ خروج من الحلقة</button><a class="b" id="tab" target="_blank" rel="noopener">لو مش ظاهرة: افتحيها هنا</a></div><iframe id="frame" allow="camera; microphone; display-capture; autoplay; fullscreen"></iframe></div>
+<header><button id="start" hidden>📞 ابدئي حلقة هنا</button><b>💬 دردشة أهل القرآن</b><a class="b" href="index.html">الموقع</a><button id="out" hidden>خروج</button>
 <select id="room" hidden></select><a class="b" id="live" target="_blank" rel="noopener" hidden>🎙️ دخول الحلقة</a></header>
 <main id="main"><div id="auth"><input id="nm" placeholder="الاسم (للحساب الجديد)" maxlength="40"><input id="em" type="email" placeholder="الإيميل" dir="ltr"><input id="pw" type="password" placeholder="كلمة السر (6 على الأقل)" dir="ltr"><button id="in">دخول</button><button id="up">حساب جديد</button></div>
 <p id="note" style="text-align:center"></p><div id="pending"></div><div id="msgs"></div></main>
-<footer id="bar" hidden><input id="txt" placeholder="اكتبي رسالتك..." maxlength="1000"><button id="send">إرسال</button></footer>
+<div id="rep" hidden></div><footer id="bar" hidden><button id="pic" title="صورة">📷</button><button id="mic" title="رسالة صوتية">🎤</button><input id="file" type="file" accept="image/*" hidden><input id="txt" placeholder="اكتبي رسالتك..." maxlength="1000"><button id="send">إرسال</button></footer>
 <script type="module">
 const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
 const {initializeApp}=await import(V+'app.js'), A=await import(V+'auth.js'), F=await import(V+'firestore.js');
@@ -40,24 +43,77 @@ function chat(){
 function open(){
   const r=$('room').value, l=links[r];
   $('live').hidden=!/^https:\/\//.test(l||''); if(!$('live').hidden)$('live').href=l;
-  msgSub&&msgSub();
-  msgSub=F.onSnapshot(F.query(F.collection(db,'rooms',r,'messages'),F.orderBy('at'),F.limitToLast(200)),s=>{
-    $('msgs').replaceChildren(...s.docs.map(d=>{const x=d.data(), m=el('div','',x.uid===me?'m me':'m');
-      m.append(el('small',x.name),el('div',x.text));
-      if(me===UID){const b=el('button','حذف');b.onclick=()=>F.deleteDoc(d.ref).catch(fail);m.append(b)}
-      return m}));
-    $('main').scrollTop=$('main').scrollHeight;
+  msgSub&&msgSub(); setReply(null);
+  const shown=new Map(); $('msgs').replaceChildren();
+  msgSub=F.onSnapshot(F.query(F.collection(db,'rooms',r,'messages'),F.orderBy('at'),F.limitToLast(60)),s=>{
+    const atEnd=$('main').scrollHeight-$('main').scrollTop-$('main').clientHeight<150||!shown.size;
+    $('msgs').replaceChildren(...s.docs.map(d=>{if(!shown.has(d.id))shown.set(d.id,bubble(d));return shown.get(d.id)}));
+    if(atEnd)$('main').scrollTop=$('main').scrollHeight;
   },fail);
 }
+function bubble(d){
+  const x=d.data(), m=el('div','',x.uid===me?'m me':'m');
+  m.append(el('small',x.name));
+  if(x.reply)m.append(el('div',x.reply,'q'));
+  if(x.img?.startsWith('data:image/')){const i=el('img','');i.src=x.img;m.append(i)}
+  if(x.audio?.startsWith('data:audio/')){const au=el('audio','');au.controls=true;au.src=x.audio;m.append(au)}
+  if(x.text)m.append(el('div',x.text));
+  if(x.uid===UID&&/^[a-f0-9-]{36}$/.test(x.live||'')){const j=el('button','🎙️ انضمي للحلقة','r');j.onclick=()=>join(x.live);m.append(j)}
+  const rp=el('button','↩ رد','r'); rp.onclick=()=>setReply(x.name+': '+(x.text||(x.audio?'🎤 رسالة صوتية':'📷 صورة')).slice(0,60)); m.append(rp);
+  if(me===UID){const b=el('button','حذف');b.onclick=()=>F.deleteDoc(d.ref).catch(fail);m.append(b)}
+  return m;
+}
+let reply=null;
+function setReply(t){reply=t;$('rep').hidden=!t;$('rep').textContent=t?'↩ '+t+'  ✕':''}
+$('rep').onclick=()=>setReply(null);
 $('room').onchange=open;
-const send=()=>{const t=$('txt').value.trim();if(!t)return;$('txt').value='';
-  F.addDoc(F.collection(db,'rooms',$('room').value,'messages'),{uid:me,name:myName,text:t,at:F.serverTimestamp()}).catch(fail)};
+function join(key){
+  const url='https://sfu.mirotalk.com/join?room=ahlquran-'+key+'&name='+encodeURIComponent(myName)+'&audio=1&video=0&screen=0&notify=0';
+  $('frame').src=$('tab').href=url; $('call').hidden=false;
+}
+const hang=()=>{$('call').hidden=true;$('frame').src='about:blank'};
+$('end').onclick=hang;
+$('start').onclick=()=>{const key=crypto.randomUUID();post({text:'📞 بدأت الحلقة المباشرة',live:key});join(key)};
+const post=(extra,room=$('room').value)=>{
+  const data={uid:me,name:myName,text:'',at:F.serverTimestamp(),...extra}; if(reply)data.reply=reply; setReply(null);
+  F.addDoc(F.collection(db,'rooms',room,'messages'),data).catch(fail);
+  setTimeout(()=>$('main').scrollTop=$('main').scrollHeight,100);
+};
+const send=()=>{const t=$('txt').value.trim();if(!t)return;$('txt').value='';post({text:t})};
 $('send').onclick=send; $('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
+$('pic').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const f=$('file').files[0]; $('file').value=''; if(!f)return; const room=$('room').value;
+  try{
+    const bm=await createImageBitmap(f), k=Math.min(1,1000/Math.max(bm.width,bm.height)), c=document.createElement('canvas');
+    c.width=bm.width*k; c.height=bm.height*k; c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const url=c.toDataURL('image/jpeg',.7);
+    if(url.length>700000)return note('الصورة كبيرة جداً');
+    post({img:url},room);
+  }catch(e){note('تعذر فتح الصورة')}
+};
+let rec,timer;
+$('mic').onclick=async()=>{
+  if(rec){rec.stop();return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true}), room=$('room').value, parts=[];
+    const opt={audioBitsPerSecond:32000}; if(MediaRecorder.isTypeSupported('audio/mp4'))opt.mimeType='audio/mp4';
+    rec=new MediaRecorder(stream,opt); rec.ondataavailable=e=>parts.push(e.data);
+    rec.onstop=()=>{
+      clearTimeout(timer); stream.getTracks().forEach(t=>t.stop()); $('mic').textContent='🎤'; note('');
+      const type=rec.mimeType.split(';')[0]||'audio/webm'; rec=null;
+      const rd=new FileReader(); rd.onload=()=>rd.result.length>700000?note('التسجيل طويل جداً'):me&&post({audio:rd.result},room);
+      rd.readAsDataURL(new Blob(parts,{type}));
+    };
+    rec.start(); $('mic').textContent='⏹️'; note('بيسجل... اضغطي ⏹️ للإرسال (أقصى مدة دقيقة)');
+    timer=setTimeout(()=>rec&&rec.stop(),60000);
+  }catch(e){note('اسمحي للمتصفح باستخدام المايك')}
+};
 A.onAuthStateChanged(auth,u=>{
-  stop(); me=u?.uid; $('auth').hidden=!!u; $('out').hidden=!u;
+  stop(); hang(); $('start').hidden=true; me=u?.uid; $('auth').hidden=!!u; $('out').hidden=!u;
   $('room').hidden=$('bar').hidden=$('live').hidden=true; $('msgs').replaceChildren(); $('pending').replaceChildren(); note('');
   if(!u)return;
-  if(me===UID){myName='المعلمة';chat();
+  if(me===UID){myName='المعلمة';$('start').hidden=false;chat();
     subs.push(F.onSnapshot(F.collection(db,'members'),s=>$('pending').replaceChildren(...s.docs.filter(d=>!d.data().approved).map(d=>{
       const p=el('p','طلب انضمام: '+d.data().name+' '), ok=el('button','قبول'), no=el('button','رفض');
       ok.onclick=()=>F.updateDoc(d.ref,{approved:true}).catch(fail); no.onclick=()=>F.deleteDoc(d.ref).catch(fail);
