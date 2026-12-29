@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية أهل القرآن — هدية عيد ميلاد أمي الغالية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { cairo: ['Cairo','sans-serif'], amiri: ['Amiri','serif'], kufi: ['Reem Kufi','sans-serif'] } } }
+    };
+  </script>
+  <style>
+    * { font-family: 'Cairo', sans-serif; }
+    .font-quran { font-family: 'Amiri', serif; }
+    .font-kufi { font-family: 'Reem Kufi', sans-serif; }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes spinDisc { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    .disc-spinning { animation: spinDisc 4.5s linear infinite; }
+    @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #f59e0b 0%, #fef08a 40%, #d97706 70%, #fef08a 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+    .tab-btn { transition: all .18s ease; }
+    .tab-btn.active { background:#fef3c7; color:#064e3b; box-shadow:0 4px 14px rgba(0,0,0,.18); font-weight:900; }
+    .dark .tab-btn.active { background:#f59e0b; color:#022c22; }
+    .no-scrollbar::-webkit-scrollbar { display:none; }
+    .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+    /* MUSEUM-GRADE CERTIFICATE THEMES */
+    .cert-frame-emerald {
+      background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f4faf7 65%, #e6f4ed 100%);
+      border: 10px double #065f46;
+      box-shadow: inset 0 0 0 4px #d97706, inset 0 0 0 12px #f8fafc, inset 0 0 0 14px #065f46, 0 24px 50px rgba(6,78,59,.22);
+      color: #064e3b;
+    }
+    .cert-frame-ivory {
+      background: radial-gradient(circle at 50% 35%, #fffef9 0%, #faf3e0 72%, #f1e3bc 100%);
+      border: 10px double #92400e;
+      box-shadow: inset 0 0 0 4px #d97706, inset 0 0 0 12px #fffdf5, inset 0 0 0 14px #78350f, 0 24px 50px rgba(120,53,15,.22);
+      color: #451a03;
+    }
+    .cert-frame-sapphire {
+      background: radial-gradient(circle at 50% 30%, #102a54 0%, #0a1b38 72%, #061126 100%);
+      border: 10px double #eab308;
+      box-shadow: inset 0 0 0 4px #fef08a, inset 0 0 0 12px #0a1b38, inset 0 0 0 14px #ca8a04, 0 24px 50px rgba(2,6,23,.4);
+      color: #fef9c3;
+    }
+    .cert-frame-rose {
+      background: radial-gradient(circle at 50% 30%, #fffafb 0%, #fdf2f4 70%, #f5e6e8 100%);
+      border: 10px double #065f46;
+      box-shadow: inset 0 0 0 4px #be7c7c, inset 0 0 0 12px #ffffff, inset 0 0 0 14px #065f46, 0 24px 50px rgba(136,19,55,.15);
+      color: #064e3b;
+    }
+    .wax-seal {
+      width: 96px; height: 96px; border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #fde68a 0%, #d97706 45%, #92400e 100%);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.4), 0 6px 18px rgba(120,53,15,.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #451a03; text-align: center; border: 2px dashed rgba(255,255,255,.65);
+    }
+    .cert-corner { position: absolute; font-size: 30px; opacity: .88; line-height: 1; pointer-events: none; }
+
+    @page { size: A4 landscape; margin: 6mm; }
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      body * { visibility: hidden !important; }
+      #printableCert, #printableCert * { visibility: visible !important; }
+      #printableCert {
+        position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+        margin: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+        display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#fdfaf3] dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-16 transition-colors">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-l from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-2xl sticky top-0 z-40 border-b-2 border-amber-400/60">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 pt-2.5 pb-2 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300/30 to-amber-500/20 border border-amber-300/70 flex items-center justify-center text-2xl shadow">🕌</div>
+          <div>
+            <h1 class="text-base sm:text-xl font-black text-amber-200 leading-tight">أكاديمية أهل القرآن لتعليم القرآن والتجويد</h1>
+            <p class="text-[11px] sm:text-xs text-emerald-100/90">🎂 هدية عيد ميلاد إلى أمي الغالية • معلمة القرآن والتجويد وصاحبة الإجازات</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="switchTab('certs')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-emerald-950 text-xs font-black hover:bg-amber-300 shadow">🏆 الشهادات والإجازات</button>
+          <button onclick="switchTab('cd')" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-bold hover:bg-white/20">🎧 الصوت الطبيعي</button>
+          <button onclick="document.documentElement.classList.toggle('dark')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-base">🌓</button>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button data-tab="home" class="tab-btn active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold">🎂 عيد ميلادكِ</button>
+        <button data-tab="rules" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">📜 موسوعة التجويد والتحفة</button>
+        <button data-tab="qiraat" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">📖 القراءات الثلاث (حفص/ورش/قالون)</button>
+        <button data-tab="makharij" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">🧊 المجسم 3D وأطلس المخارج</button>
+        <button data-tab="adhkar" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">📿 الأذكار والأوراد</button>
+        <button data-tab="duas" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">🤲 الأدعية وجوامع الدعاء</button>
+        <button data-tab="groups" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">💬 المقارئ والإعلانات</button>
+        <button data-tab="ijazat" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">📜 الإجازات والأسانيد</button>
+        <button data-tab="certs" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">🏆 الشهادات الفاخرة</button>
+        <button data-tab="cd" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">💿 الـ CD والصوت الطبيعي</button>
+        <button data-tab="books" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">📚 المكتبة (25 مرجعاً)</button>
+        <button data-tab="quiz" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">🎯 الاختبارات</button>
+        <button data-tab="teacher" class="tab-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-100 hover:bg-white/10">👩‍🏫 دفتر الطالبات</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 pt-5 space-y-5">
+
+    <!-- TAB: HOME -->
+    <section id="tab-home" class="tab-panel fade-in space-y-5">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-emerald-950 via-emerald-900 to-teal-900 text-white p-6 sm:p-10 border-2 border-amber-400/60 shadow-2xl">
+        <div class="absolute -left-10 -top-10 w-52 h-52 rounded-full bg-amber-400/10 blur-3xl"></div>
+        <div class="absolute -right-8 -bottom-10 w-60 h-60 rounded-full bg-emerald-400/10 blur-3xl"></div>
+        <div class="relative max-w-4xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs font-black">
+            🎂 كل سنة وأنتِ طيبة يا أجمل وأغلى أم في الدنيا • هدية عيد ميلادكِ 💐
+          </div>
+          <h2 class="font-quran text-3xl sm:text-5xl font-bold gold-shimmer leading-snug">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</h2>
+          <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed">
+            إلى أمي الحبيبة، صاحبة الفضل والإجازة، ومنارة تعليم كتاب الله بصبرٍ وحب وإتقان... جمعتُ لكِ كل الـ <strong>25 مرجعاً</strong> التي أرسلتِها داخل أكاديمية واحدة باسمكِ <strong>«أكاديمية أهل القرآن»</strong>: موسوعة التجويد الكاملة، متن تحفة الأطفال كاملاً (61 بيتاً)، أصول القراءات الثلاث (حفص وورش وقالون)، المجسم التشريحي 3D وأطلس د. أيمن سويد، <strong>الأذكار والأوراد في قسم مستقل</strong>، <strong>والأدعية وجوامع الدعاء في قسم مستقل</strong>، غرفة إدارة المقارئ والإعلانات، قسم الإجازات والأسانيد، وأرقى قوالب الشهادات والإجازات للطباعة، واستوديو الأصوات الطبيعية مع مشغّل الـ CD!
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button onclick="switchTab('certs')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black text-xs sm:text-sm shadow-lg">🏆 افتحي الشهادات والإجازات الفاخرة</button>
+            <button onclick="switchTab('groups')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/20">💬 إدارة المقارئ والإعلانات</button>
+            <button onclick="switchTab('qiraat')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/20">📖 القراءات الثلاث</button>
+            <button onclick="switchTab('adhkar')" class="px-4 py-2.5 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/40 text-amber-100 font-bold text-xs sm:text-sm border border-amber-300/30">📿 الأذكار</button>
+            <button onclick="switchTab('duas')" class="px-4 py-2.5 rounded-xl bg-teal-500/30 hover:bg-teal-500/40 text-amber-100 font-bold text-xs sm:text-sm border border-amber-300/30">🤲 الأدعية</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-slate-800 text-center shadow-sm"><div class="text-2xl font-black text-emerald-800 dark:text-amber-300">25</div><div class="text-xs text-slate-500 font-bold">مرجعاً معتمداً</div></div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-slate-800 text-center shadow-sm"><div class="text-2xl font-black text-emerald-800 dark:text-amber-300">3</div><div class="text-xs text-slate-500 font-bold">حفص • ورش • قالون</div></div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-slate-800 text-center shadow-sm"><div class="text-2xl font-black text-emerald-800 dark:text-amber-300">61</div><div class="text-xs text-slate-500 font-bold">بيتاً لتحفة الأطفال</div></div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-slate-800 text-center shadow-sm"><div class="text-2xl font-black text-emerald-800 dark:text-amber-300">4</div><div class="text-xs text-slate-500 font-bold">قوالب شهادات ملكية</div></div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-slate-800 text-center shadow-sm"><div class="text-2xl font-black text-emerald-800 dark:text-amber-300">3D</div><div class="text-xs text-slate-500 font-bold">مجسم تشريحي حي</div></div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-slate-800 text-center shadow-sm"><div class="text-2xl font-black text-emerald-800 dark:text-amber-300">2</div><div class="text-xs text-slate-500 font-bold">الأذكار ≠ الأدعية</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <button onclick="switchTab('rules')" class="text-right bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200/70 dark:border-slate-800 hover:border-amber-400 shadow-sm space-y-1"><div class="text-2xl">📜</div><div class="font-black text-sm">موسوعة التجويد + التحفة</div><div class="text-xs text-slate-500">تحفة الأجاويد 1و5و6، أ. عواطف، د. فاطمة الشيخ، الرسم العثماني، 61 بيتاً.</div></button>
+        <button onclick="switchTab('qiraat')" class="text-right bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200/70 dark:border-slate-800 hover:border-amber-400 shadow-sm space-y-1"><div class="text-2xl">📖</div><div class="font-black text-sm">أصول القراءات الثلاث</div><div class="text-xs text-slate-500">حفص (13 باباً)، ورش (18 باباً)، قالون (17 باباً) + جدول مقارنة شامل.</div></button>
+        <button onclick="switchTab('ijazat')" class="text-right bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200/70 dark:border-slate-800 hover:border-amber-400 shadow-sm space-y-1"><div class="text-2xl">📜</div><div class="font-black text-sm">قسم الإجازات والأسانيد</div><div class="text-xs text-slate-500">سجل الإجازات، سلسلة السند القابلة للتعديل، وشروط منح الإجازة.</div></button>
+        <button onclick="switchTab('groups')" class="text-right bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200/70 dark:border-slate-800 hover:border-amber-400 shadow-sm space-y-1"><div class="text-2xl">💬</div><div class="font-black text-sm">المقارئ والإعلانات</div><div class="text-xs text-slate-500">أضيفي حلقاتكِ وروابط تليجرام وزووم وانشري إعلانات الأكاديمية بضغطة.</div></button>
+      </div>
+
+      <div class="bg-gradient-to-l from-amber-50 to-emerald-50 dark:from-slate-900 dark:to-emerald-950/40 rounded-3xl p-5 border border-amber-300/60 dark:border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-xs font-black text-amber-700 dark:text-amber-300">✨ درة من «رسالة ورثة الأنبياء» للحافظ ابن رجب الحنبلي</div>
+          <p class="font-quran text-lg sm:text-xl font-bold text-emerald-950 dark:text-emerald-100">«إِنَّ الْعُلَمَاءَ وَرَثَةُ الْأَنْبِيَاءِ، إِنَّ الْأَنْبِيَاءَ لَمْ يُوَرِّثُوا دِينَارًا وَلَا دِرْهَمًا، إِنَّمَا وَرَّثُوا الْعِلْمَ، فَمَنْ أَخَذَهُ أَخَذَ بِحَظٍّ وَافِرٍ»</p>
+        </div>
+        <button onclick="speakText('إن العلماء ورثة الأنبياء، إن الأنبياء لم يورثوا ديناراً ولا درهماً، إنما ورثوا العلم، فمن أخذه أخذ بحظ وافر')" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-100 text-xs font-black">🔊 استمعي</button>
+      </div>
+    </section>
+
+    <!-- TAB: RULES & TUHFAT AL-ATFAL -->
+    <section id="tab-rules" class="tab-panel hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200 dark:border-slate-800">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-emerald-900 dark:text-amber-300">📜 موسوعة التجويد الكاملة + متن تحفة الأطفال (61 بيتاً)</h2>
+          <p class="text-xs text-slate-500">مجموعة من: تحفة الأجاويد (1 و 5 و 6)، كتاب أ. عواطف، الفتوحات الربانية، صفات الحروف، د. فاطمة الشيخ، والرسم العثماني.</p>
+        </div>
+        <input id="rulesSearch" oninput="renderRules()" placeholder="ابحثي في الأحكام أو أبيات التحفة..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs w-full sm:w-64 outline-none focus:border-emerald-500" />
+      </div>
+      <div id="rulesContainer" class="space-y-4"></div>
+      <div class="bg-gradient-to-br from-emerald-950 to-teal-950 text-white rounded-3xl p-5 border border-amber-400/50 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-black text-amber-300">🎵 متن «تحفة الأطفال» كاملاً (61 بيتاً) — مع الشرح الميسّر</h3>
+            <p class="text-xs text-emerald-100/80">الشيخ سليمان الجمزوري • موثّق من «الفتوحات الربانية» و«شرح الشيخ جمال بن إبراهيم القرش»</p>
+          </div>
+        </div>
+        <div id="tuhfahContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB: QIRAAT (HAFS, WARSH, QALUN) -->
+    <section id="tab-qiraat" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-gradient-to-l from-emerald-950 via-teal-900 to-emerald-900 text-white rounded-3xl p-5 border border-amber-400/50 space-y-2">
+        <h2 class="text-lg sm:text-2xl font-black text-amber-300">📖 موسوعة أصول القراءات الثلاث: حفص • ورش • قالون</h2>
+        <p class="text-xs sm:text-sm text-emerald-100">مستخلصة بالكامل من سلسلة ملخصات أ. جهاد جاسر أبو مصطفى وأ. عدلي بكر الغول (3 ملفات معتمدة).</p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-amber-200 dark:border-slate-800 overflow-x-auto space-y-2">
+        <h3 class="font-black text-emerald-900 dark:text-amber-300 text-base">⚖️ جدول المقارنة الشامل بين الروايات الثلاث</h3>
+        <table class="w-full text-xs sm:text-sm border-collapse min-w-[680px]">
+          <tbody id="qiraatCompareBody"></tbody>
+        </table>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-emerald-200 dark:border-slate-800 space-y-2.5"><h3 class="font-black text-emerald-800 dark:text-emerald-300">📗 حفص عن عاصم (13 باباً)</h3><ul id="qHafs" class="space-y-1.5 text-xs leading-relaxed"></ul></div>
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-amber-200 dark:border-slate-800 space-y-2.5"><h3 class="font-black text-amber-700 dark:text-amber-300">📙 ورش عن نافع (18 باباً + تحريرات)</h3><ul id="qWarsh" class="space-y-1.5 text-xs leading-relaxed"></ul></div>
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-teal-200 dark:border-slate-800 space-y-2.5"><h3 class="font-black text-teal-800 dark:text-teal-300">📘 قالون عن نافع (17 باباً + تحريرات)</h3><ul id="qQalun" class="space-y-1.5 text-xs leading-relaxed"></ul></div>
+      </div>
+    </section>
+
+    <!-- TAB: MAKHARIJ 3D + ATLAS -->
+    <section id="tab-makharij" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 text-white rounded-3xl p-4 sm:p-6 border border-amber-400/40 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-amber-300">🧊 المجسم التشريحي ثلاثي الأبعاد (3D) لمخارج الحروف</h2>
+            <p class="text-xs text-emerald-100/80">اسحبي بالماوس أو الإصبع لتدوير المجسم، واضغطي على أي مخرج ليتوهج مع حركة الهواء والصوت داخل الأعضاء!</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="m3dAuto=!m3dAuto;this.textContent=m3dAuto?'⏸️ إيقاف الدوران':'🔄 دوران تلقائي'" class="px-3 py-1 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">🔄 دوران تلقائي</button>
+            <button onclick="m3dRotX=0.06;m3dRotY=-0.18;m3dZoom=1" class="px-3 py-1 rounded-xl bg-white/10 text-xs font-bold">↺ ضبط الزاوية</button>
+            <button onclick="m3dZoom=Math.min(1.45,m3dZoom+0.12)" class="px-2.5 py-1 rounded-xl bg-white/10 text-xs font-black">+</button>
+            <button onclick="m3dZoom=Math.max(0.75,m3dZoom-0.12)" class="px-2.5 py-1 rounded-xl bg-white/10 text-xs font-black">−</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-center">
+          <div class="lg:col-span-3 relative rounded-2xl overflow-hidden border border-emerald-500/30 bg-slate-950/75">
+            <canvas id="makhraj3dCanvas" width="680" height="420" class="w-full h-[320px] sm:h-[400px] cursor-grab active:cursor-grabbing block"></canvas>
+          </div>
+          <div class="lg:col-span-2 space-y-3">
+            <div id="m3dChips" class="flex flex-wrap gap-1.5"></div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-amber-300/30 space-y-2">
+              <div class="text-base font-black text-amber-300" id="m3dTitle">أقصى الحلق</div>
+              <div class="text-xl font-black text-white" id="m3dLetters">ء ، هـ</div>
+              <div class="text-xs text-emerald-100/90 leading-relaxed" id="m3dDesc"></div>
+              <div class="font-quran text-base font-bold text-cyan-200" id="m3dEx"></div>
+              <button onclick="speakM3d()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">🔊 نطق المخرج والحروف</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-black text-emerald-900 dark:text-amber-300">🩺 من «أطلس مخارج الحروف العربية» — د. أيمن سويد ود. عادل أبو شعر</h3>
+          <ul class="text-xs space-y-1.5 leading-relaxed text-slate-700 dark:text-slate-300">
+            <li>• <strong>الأسنان (32 سناً):</strong> 4 ثنايا، 4 رباعيات، 4 أنياب، 4 ضواحك، 12 طاحناً، 4 نواجذ.</li>
+            <li>• <strong>أقسام الحنك الأعلى:</strong> اللثة، مقدم الحنك، الحنك العظمي الصلب، الحنك اللحمي الرخو، اللهاة.</li>
+            <li>• <strong>الضاد (الضغط والتلامس):</strong> تتكئ حافة اللسان اليمنى أو اليسرى أو كلاهما على الأضراس العليا مع تلامس خفيف لطرف اللسان دون ضغط أمامي.</li>
+            <li>• <strong>الراء المفخمة والمرققة:</strong> في المفخمة يتقعر وسط اللسان ويصعد أقصاه قليلاً، وفي المرققة لا يتقعر.</li>
+            <li>• <strong>الجوف والخيشوم:</strong> الجوف مخرج مقدّر لحروف المد الثلاثة (ا، و، ي)، والخيشوم مخرج مقدّر للغنة المركبة في النون والميم.</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-black text-emerald-900 dark:text-amber-300">⚙️ جداول «آلية خروج الحروف العربية»</h3>
+          <p class="text-[11px] text-slate-500">إعداد وإشراف: أ/ أم يوسف • أ/ شيماء مصطفى • الكاتبة: فاطمة أسامة (مع تدريبات الباب الثاني من تحفة الأجاويد).</p>
+          <ul class="text-xs space-y-1.5 leading-relaxed text-slate-700 dark:text-slate-300">
+            <li>• <strong>الحرف الساكن:</strong> يخرج بالتصادم بين طرفي عضو النطق (ما عدا حروف المد والقلقلة).</li>
+            <li>• <strong>الحرف المتحرك:</strong> يخرج بالتباعد بين طرفي عضو النطق مع حركة الفك/الشفتين.</li>
+            <li>• <strong>حرف المد:</strong> يخرج باهتزاز الأوتار الصوتية وتباعد الفكين أو ضم الشفتين أو خفض الفك.</li>
+            <li>• <strong>حرف القلقلة:</strong> يخرج بتباعد طرفي عضو النطق دون صاحبه حركة (فتح أو ضم أو كسر).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: ADHKAR (SEPARATE FROM DUAS!) -->
+    <section id="tab-adhkar" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-gradient-to-l from-emerald-950 via-emerald-800 to-teal-900 text-white rounded-3xl p-5 border border-amber-400/50 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black text-amber-300">📿 قسم الأذكار والأوراد (منفصل تماماً عن الأدعية)</h2>
+          <p class="text-xs text-emerald-100">أذكار الصباح والمساء بالعدادات، الصحيح المسند للشيخ العدوي، أوراد أهل السنة للشيخ مؤيد حمدان، والتسبيح والمناجاة والثناء.</p>
+        </div>
+        <button onclick="resetAdhkar()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-black">↺ تصفير عدادات الأذكار</button>
+      </div>
+
+      <!-- Electronic Tasbih -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-emerald-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div class="space-y-1.5 text-center sm:text-right">
+          <div class="text-xs font-black text-emerald-700 dark:text-amber-300">🟢 السبحة الإلكترونية المباشرة</div>
+          <select id="tasbihPhrase" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+            <option>سُبْحَانَ اللَّهِ</option>
+            <option>الْحَمْدُ لِلَّهِ</option>
+            <option>اللَّهُ أَكْبَرُ</option>
+            <option>لَا إِلَٰهَ إِلَّا اللَّهُ</option>
+            <option>أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</option>
+            <option>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</option>
+            <option>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="tasbihCount" class="text-4xl font-black text-emerald-800 dark:text-amber-300 min-w-[70px] text-center">0</div>
+          <button onclick="incTasbih()" class="px-6 py-3 rounded-2xl bg-gradient-to-l from-emerald-800 to-teal-700 hover:opacity-90 text-amber-100 font-black text-base shadow-lg active:scale-95">اضغطي للتسبيح 📿</button>
+          <button onclick="resetTasbih()" class="px-3 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">تصفير</button>
+        </div>
+      </div>
+
+      <div id="adhkarFilters" class="flex flex-wrap gap-1.5"></div>
+      <div id="adhkarGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB: DUAS (SEPARATE FROM ADHKAR!) -->
+    <section id="tab-duas" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-gradient-to-l from-teal-950 via-cyan-950 to-emerald-950 text-white rounded-3xl p-5 border border-amber-400/50 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black text-amber-300">🤲 قسم الأدعية وجوامع الدعاء (منفصل تماماً عن الأذكار)</h2>
+          <p class="text-xs text-cyan-100">جوامع الدعاء 2 (الجريسي)، بطاقات jawami، جوامع البخاري ومسلم، 100 دعاء (المنجد)، و40 ذكراً ودعاءً مشروحة (د. الفريح).</p>
+        </div>
+        <input id="duaSearch" oninput="renderDuas()" placeholder="ابحثي في الأدعية..." class="px-3.5 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder-cyan-100/70 text-xs w-full sm:w-60 outline-none" />
+      </div>
+      <div id="duaFilters" class="flex flex-wrap gap-1.5"></div>
+      <div id="duasGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB: GROUPS & ANNOUNCEMENTS -->
+    <section id="tab-groups" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-gradient-to-l from-emerald-950 to-teal-900 text-white rounded-3xl p-5 border border-amber-400/50 space-y-2">
+        <h2 class="text-lg sm:text-2xl font-black text-amber-300">💬 غرفة إدارة المقارئ والحلقات + لوحة الإعلانات</h2>
+        <p class="text-xs text-emerald-100 leading-relaxed">
+          تنويه صادق ومهم: المنصة تعمل محلياً على جهازكِ بدون سيرفر، لذلك لا يمكنني إنشاء مجموعات تليجرام مباشرة نيابةً عنكِ، لكنني جهّزتُ لكِ <strong>لوحة تحكم كاملة</strong> تضيفين فيها كل مقارئكِ وروابط تليجرام / زووم / جوجل ميت + <strong>لوحة إعلانات الأكاديمية</strong> + <strong>قالب جاهز لإنشاء مجموعة تليجرام</strong> تُنسخ بضغطة واحدة!
+        </p>
+      </div>
+
+      <!-- LIVE CALL ROOM (JITSI MEET - LIKE TELEGRAM VOICE/VIDEO) -->
+      <div class="bg-gradient-to-l from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-5 border-2 border-amber-400/50 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-amber-300">🎙️ غرفة المكالمة اللايف (صوت وصورة زي تليجرام)</h3>
+            <p class="text-xs text-emerald-100/85">اضغطي «ابدئي المكالمة» لتفتح غرفة صوت وصورة مباشرة في تبويب جديد (يعمل المايك والكاميرا بدون قيود)، أو اختاري Google Meet أو تليجرام!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="liveRoomInput" value="AhlAlQuran-Maqraa-1" dir="ltr" class="px-3 py-1.5 rounded-xl bg-white/10 border border-amber-300/40 text-xs text-white w-48 outline-none" />
+            <button onclick="openLiveExternal()" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-black text-xs">▶️ ابدئي المكالمة (Jitsi)</button>
+            <a href="https://meet.google.com/new" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black text-xs">🎥 Google Meet</a>
+            <a href="https://t.me/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs">✈️ تليجرام</a>
+            <button onclick="copyLiveLink()" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">📋 نسخ الرابط</button>
+            <button onclick="stopLiveCall()" id="stopLiveBtn" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black">⏹️ إنهاء</button>
+          </div>
+        </div>
+        <div id="liveCallBox" class="rounded-2xl p-3 bg-white/10 border border-emerald-400/30 text-xs text-emerald-100 flex flex-wrap items-center justify-between gap-2">
+          <span>رابط الغرفة الحالي: <strong id="liveUrlPreview" dir="ltr" class="text-amber-300">https://meet.jit.si/AhlAlQuran-Maqraa-1</strong></span>
+          <a id="liveDirectAnchor" href="https://meet.jit.si/AhlAlQuran-Maqraa-1" target="_blank" rel="noopener" class="underline text-amber-200 font-black">فتح الرابط مباشرة ↗️</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Add / List Maqari -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-emerald-200 dark:border-slate-800 space-y-3 shadow-sm">
+          <h3 class="font-black text-emerald-900 dark:text-amber-300">➕ إضافة مقرأة / حلقة جديدة</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="grpName" placeholder="اسم الحلقة أو المقرأة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <input id="grpRiwaya" placeholder="الرواية (حفص / ورش / قالون)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <input id="grpSched" placeholder="الموعد (مثلاً: الأحد 8 م)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <input id="grpCap" placeholder="السعة (مثلاً: 25 طالبة)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <input id="grpLink" placeholder="رابط تليجرام / زووم / Meet" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" dir="ltr" />
+            <input id="grpNote" placeholder="ملاحظة قصيرة أو المستوى" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          </div>
+          <button onclick="addGroup()" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-100 font-black text-xs">💾 حفظ المقرأة وإظهارها للطالبات</button>
+          <div id="groupsList" class="space-y-2.5 pt-2"></div>
+        </div>
+
+        <!-- Announcements Board & Telegram Template -->
+        <div class="space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-amber-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <h3 class="font-black text-amber-700 dark:text-amber-300">📢 لوحة إعلانات أكاديمية أهل القرآن</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="annTitle" placeholder="عنوان الإعلان" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+              <select id="annCat" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option>تسجيل جديد</option><option>موعد تسميع</option><option>إجازة</option><option>تهنئة لطالبة</option>
+              </select>
+              <textarea id="annBody" rows="2" placeholder="نص الإعلان الكامل..." class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></textarea>
+            </div>
+            <button onclick="addAnnouncement()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-black text-xs">📢 نشر الإعلان في اللوحة</button>
+            <div id="annList" class="space-y-2.5 pt-1"></div>
+          </div>
+
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 rounded-3xl p-4 border border-emerald-300/60 dark:border-emerald-700 space-y-2">
+            <h4 class="font-black text-sm text-emerald-900 dark:text-amber-300">📲 قالب جاهز لإنشاء مجموعة تليجرام جديدة</h4>
+            <p id="tgTemplate" class="text-xs leading-relaxed bg-white dark:bg-slate-900 p-3 rounded-xl border border-emerald-200 dark:border-slate-700 whitespace-pre-line">أهلاً وسهلاً بكنّ في أكاديمية أهل القرآن لتعليم القرآن والتجويد 🌸
+بإشراف المعلمة المجازة بإذن الله.
+📌 قوانين المقرأة:
+1) الإخلاص والالتزام بموعد التسميع.
+2) احترام المعلمة والأخوات.
+3) تُفتح المحادثة وقت الحلقة فقط للهدوء والتركيز.
+بارك الله فيكن وجعلنا من أهل القرآن وخاصته 🌿</p>
+            <button onclick="copyText(document.getElementById('tgTemplate').textContent, 'تم نسخ رسالة الترحيب والقوانين بنجاح!')" class="px-4 py-1.5 rounded-xl bg-emerald-800 text-amber-100 text-xs font-black">📋 نسخ قالب تليجرام</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: IJAZAT & SANAD -->
+    <section id="tab-ijazat" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-gradient-to-l from-emerald-950 via-emerald-900 to-amber-950 text-white rounded-3xl p-5 border border-amber-400/60 space-y-2">
+        <h2 class="text-lg sm:text-2xl font-black text-amber-300">📜 قسم الإجازات والأسانيد المتصلة</h2>
+        <p class="text-xs text-emerald-100">سجّلي جميع الإجازات الممنوحة من أكاديمية أهل القرآن، عدّلي سلسلة السند الخاصة بكِ، وأصدري وثيقة إجازة فاخرة للطباعة بضغطة واحدة!</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-amber-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <h3 class="font-black text-emerald-900 dark:text-amber-300">➕ تسجيل إجازة جديدة</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="ijName" placeholder="اسم الطالبة المجازة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+              <select id="ijType" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option>إجازة في حفظ القرآن الكريم كاملاً</option>
+                <option>إجازة في التلاوة والإقراء بالسند</option>
+                <option>إجازة في متن تحفة الأطفال</option>
+                <option>إجازة في المقدمة الجزرية</option>
+                <option>إجازة في أصول ورش عن نافع</option>
+                <option>إجازة في أصول قالون عن نافع</option>
+              </select>
+              <input id="ijRiwaya" placeholder="الرواية (حفص / ورش / قالون)" value="حفص عن عاصم" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+              <input id="ijHijri" placeholder="التاريخ الهجري" value="19 رجب 1448هـ" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+              <input id="ijNote" placeholder="ملاحظة أو تقدير" value="بتقدير ممتاز مع مرتبة الشرف" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            </div>
+            <button onclick="addIjazah()" class="w-full py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-200 font-black text-xs">📜 حفظ الإجازة في السجل الرسمي</button>
+          </div>
+          <div id="ijazatList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-emerald-200 dark:border-slate-800 space-y-3">
+            <h3 class="font-black text-emerald-900 dark:text-amber-300">🔗 سلسلة السند القابلة للتخصيص</h3>
+            <p class="text-[11px] text-slate-500">اكتبي أسماء الشيوخ أو الشيخات (كل اسم في سطر) لتظهر في وثيقة الإجازة الفاخرة تلقائياً:</p>
+            <textarea id="sanadInput" rows="7" oninput="saveSanad()" class="w-full px-3 py-2 rounded-xl border border-amber-300/70 bg-amber-50/40 dark:bg-slate-800 text-xs leading-relaxed">سيدنا محمد رسول الله ﷺ
+جبريل الأمين عليه السلام
+رب العالمين جل جلاله
+(اكتبي هنا سلسلة مشايخكِ إلى اسمكِ الكريم، ثم إلى الطالبة المجازة)</textarea>
+            <div class="bg-emerald-50 dark:bg-emerald-950/50 rounded-2xl p-3 text-xs space-y-1 border border-emerald-200 dark:border-emerald-800">
+              <div class="font-black text-emerald-900 dark:text-amber-300">✅ ضوابط منح الإجازة:</div>
+              <div>• إتمام القراءة غيباً أو نظراً كاملةً بإتقان.</div>
+              <div>• الضبط النظري والعملي لمخارج الحروف وصفاتها والمدود والوقف.</div>
+              <div>• الأخذ بالمشافهة والأدب مع كلام الله تعالى.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: WORLD-CLASS CERTIFICATES & IJAZAT -->
+    <section id="tab-certs" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-amber-300/80 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-emerald-900 dark:text-amber-300">🏆 استوديو الشهادات والإجازات الملكية (جاهزة للطباعة A4 فائقة الدقة)</h2>
+            <p class="text-xs text-slate-500">4 قوالب ملكية فاخرة: زمردي وذهب، عاجي عتيق، كحلي ملكي، ولؤلؤي روز جولد — اختاري القالب وعدّلي البيانات واضغطي طباعة / حفظ PDF.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="genSerial()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-black">🔢 رقم مسلسل جديد</button>
+            <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-amber-400 text-emerald-950 font-black text-xs shadow-lg hover:opacity-90">🖨️ طباعة / حفظ كـ PDF ملكي</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setCertTheme('emerald')" class="px-3 py-1.5 rounded-full text-xs font-black bg-emerald-900 text-amber-200 border border-amber-400">💚 إجازة زمردي وذهب</button>
+          <button onclick="setCertTheme('ivory')" class="px-3 py-1.5 rounded-full text-xs font-black bg-amber-100 text-amber-950 border border-amber-500">📜 ختم قرآن (عاجي)</button>
+          <button onclick="setCertTheme('sapphire')" class="px-3 py-1.5 rounded-full text-xs font-black bg-slate-900 text-yellow-300 border border-yellow-400">💙 إتقان متون (كحلي)</button>
+          <button onclick="setCertTheme('rose')" class="px-3 py-1.5 rounded-full text-xs font-black bg-rose-50 text-emerald-900 border border-rose-300">🌸 تقدير وتميّز (لؤلؤي)</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <input id="cAcademy" value="أكاديمية أهل القرآن لتعليم القرآن والتجويد" oninput="updateCert()" placeholder="اسم الأكاديمية" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cTitle" value="وثيقة إجازة بالسند المتصل" oninput="updateCert()" placeholder="عنوان الشهادة / الإجازة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cStudent" value="الطالبة الفاضلة / فاطمة أحمد" oninput="updateCert()" placeholder="اسم الطالبة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cRiwaya" value="رواية حفص عن عاصم من طريق الشاطبية" oninput="updateCert()" placeholder="الرواية أو المتن أو الدورة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cGrade" value="ممتاز مع مرتبة الشرف" oninput="updateCert()" placeholder="التقدير" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cTeacher" value="الشيخة / أمي الغالية (صاحبة الإجازة)" oninput="updateCert()" placeholder="اسم المعلمة المجيزة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cHijri" value="19 رجب 1448هـ" oninput="updateCert()" placeholder="التاريخ الهجري" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cGreg" value="28 / 12 / 2026 م" oninput="updateCert()" placeholder="التاريخ الميلادي" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="cSerial" value="AQ-2026-0001" oninput="updateCert()" placeholder="رقم الوثيقة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" dir="ltr" />
+          <input id="cBody" value="لقد قرأت عليّ حفظاً وتجويداً وإتقاناً وأتمت المقرر المطلوب بضبط المخارج والصفات وأحكام التلاوة، فأجزتها أن تقرئ به وتُعلّمه وأوصيتها بتقوى الله." oninput="updateCert()" placeholder="نص الشهادة" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        </div>
+      </div>
+
+      <!-- PRINTABLE ROYAL CERTIFICATE -->
+      <div class="overflow-x-auto pb-2">
+        <div id="printableCert" class="cert-frame-emerald relative rounded-2xl p-8 sm:p-12 min-w-[780px] max-w-[1050px] mx-auto text-center space-y-5">
+          <div class="cert-corner top-4 right-5">✦</div>
+          <div class="cert-corner top-4 left-5">✦</div>
+          <div class="cert-corner bottom-4 right-5">✦</div>
+          <div class="cert-corner bottom-4 left-5">✦</div>
+
+          <div class="space-y-1.5">
+            <div class="font-quran text-2xl sm:text-3xl font-bold tracking-wide opacity-90">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div id="outAcademy" class="text-sm sm:text-base font-black tracking-wider opacity-85">أكاديمية أهل القرآن لتعليم القرآن والتجويد</div>
+            <div class="w-48 h-0.5 mx-auto bg-amber-500/80 my-2"></div>
+            <h2 id="outTitle" class="font-kufi text-3xl sm:text-4xl font-bold text-amber-600">وثيقة إجازة بالسند المتصل</h2>
+          </div>
+
+          <div class="space-y-2 py-2">
+            <div class="text-xs sm:text-sm font-bold opacity-80">تشهد الأكاديمية بأنَّ صاحبة الفضل والهمّة العالية:</div>
+            <div id="outStudent" class="font-quran text-4xl sm:text-5xl font-bold border-b-2 border-amber-500/60 inline-block px-8 pb-1">الطالبة الفاضلة / فاطمة أحمد</div>
+            <p id="outBody" class="max-w-3xl mx-auto text-sm sm:text-base leading-loose pt-2 font-semibold opacity-95"></p>
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 pt-2 text-xs sm:text-sm font-black">
+              <span class="px-4 py-1.5 rounded-full border border-amber-500/60 bg-amber-500/10">📖 <span id="outRiwaya"></span></span>
+              <span class="px-4 py-1.5 rounded-full border border-emerald-600/40 bg-emerald-500/10">🏅 التقدير: <span id="outGrade"></span></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 items-end gap-4 pt-4">
+            <div class="space-y-1 text-center">
+              <div class="text-xs font-bold opacity-75">المعلمة المجيزة والمشرفة</div>
+              <div id="outTeacher" class="font-quran text-xl font-bold border-b border-current/40 pb-1"></div>
+              <div class="text-[11px] opacity-70">صاحبة الإجازة والسند</div>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="wax-seal">
+                <div class="text-[10px] font-black">ختم</div>
+                <div class="text-xs font-black leading-tight">أهل القرآن</div>
+                <div class="text-[9px] font-bold">معتمد ★</div>
+              </div>
+              <div class="text-[11px] font-bold opacity-80">رقم الوثيقة: <span id="outSerial" dir="ltr"></span></div>
+            </div>
+            <div class="space-y-1 text-center">
+              <div class="text-xs font-bold opacity-75">تاريخ الإصدار</div>
+              <div id="outHijri" class="font-bold text-sm"></div>
+              <div id="outGreg" class="text-xs opacity-75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: CD & NATURAL VOICE STUDIO -->
+    <section id="tab-cd" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 text-white rounded-3xl p-5 sm:p-6 border border-amber-400/50 shadow-2xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-amber-300">💿 مشغل الـ CD + استوديو الأصوات الطبيعية الهادئة</h2>
+            <p class="text-xs text-emerald-100/80">تم تطوير محرك الصوت ليختار تلقائياً <strong>أجمل وأكثر صوت عربي طبيعي</strong> على جهازكِ (مثل أصوات Google وMicrosoft Natural/Neural).</p>
+          </div>
+        </div>
+
+        <!-- Natural Voice Settings -->
+        <div class="bg-white/10 rounded-2xl p-4 border border-amber-300/30 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+          <div class="space-y-1">
+            <label class="text-xs font-black text-amber-200">🎙️ اختيار الصوت العربي الطبيعي:</label>
+            <select id="voiceSelect" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs text-white"></select>
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-black text-amber-200">🎛️ أسلوب وسرعة القراءة:</label>
+            <div class="flex gap-1.5">
+              <button onclick="setVoicePreset(0.84, 0.96, this)" class="vp-btn flex-1 py-2 rounded-xl bg-amber-400 text-emerald-950 text-xs font-black">وقور وهادئ</button>
+              <button onclick="setVoicePreset(0.94, 1.0, this)" class="vp-btn flex-1 py-2 rounded-xl bg-white/15 text-xs font-bold">طبيعي</button>
+              <button onclick="setVoicePreset(1.06, 1.02, this)" class="vp-btn flex-1 py-2 rounded-xl bg-white/15 text-xs font-bold">للمراجعة</button>
+            </div>
+          </div>
+          <button onclick="speakText('السلام عليكم ورحمة الله وبركاته. أهلاً بكِ في أكاديمية أهل القرآن لتعليم القرآن والتجويد. كل عام وأنتِ بخير يا أمي الغالية.')" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-black text-xs">🔊 جرّبي الصوت الطبيعي الآن</button>
+        </div>
+
+        <!-- CD Disc + Local Audio Upload -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-5 items-center">
+          <div class="md:col-span-2 flex flex-col items-center gap-3">
+            <div id="cdDisc" class="w-44 h-44 rounded-full bg-gradient-to-tr from-emerald-900 via-amber-400 to-teal-700 p-2 shadow-2xl border-4 border-amber-300/60 flex items-center justify-center relative">
+              <div class="w-full h-full rounded-full bg-slate-950/90 flex items-center justify-center text-center p-4">
+                <div class="w-16 h-16 rounded-full bg-amber-300/90 text-emerald-950 font-black text-[10px] flex items-center justify-center leading-tight">أهل القرآن<br>CD</div>
+              </div>
+            </div>
+            <div id="cdNowTitle" class="text-xs font-bold text-amber-200 text-center">ارفعي تسجيلات ماما (MP3 / M4A / WAV) لتعمل هنا بصوت الاستوديو</div>
+          </div>
+          <div class="md:col-span-3 space-y-3">
+            <label class="block cursor-pointer text-center py-3 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black text-xs sm:text-sm shadow">
+              📤 رفع تسجيلات الدروس الصوتية من الجهاز (MP3 / M4A / WAV)
+              <input type="file" id="audioUpload" accept="audio/*" multiple class="hidden" onchange="handleAudioUpload(event)" />
+            </label>
+            <audio id="cdAudio" controls class="w-full rounded-xl" onplay="document.getElementById('cdDisc').classList.add('disc-spinning')" onpause="document.getElementById('cdDisc').classList.remove('disc-spinning')" onended="document.getElementById('cdDisc').classList.remove('disc-spinning')"></audio>
+            <div id="cdPlaylist" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: BOOKS (ALL 25 PDFS) -->
+    <section id="tab-books" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-emerald-900 dark:text-amber-300">📚 مكتبة أكاديمية أهل القرآن (جميع المراجع الـ 25)</h2>
+          <p class="text-xs text-slate-500">كل الملفات الفريدة التي أرسلتِها مصنفة ومفهرسة (مع استبعاد النسختين المكررتين).</p>
+        </div>
+        <input id="bookSearch" oninput="renderBooks()" placeholder="ابحثي باسم الكتاب أو المؤلف..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs w-full sm:w-64" />
+      </div>
+      <div class="bg-amber-50 dark:bg-emerald-950/40 border border-amber-300/70 dark:border-emerald-700 rounded-2xl p-3.5 text-xs leading-relaxed flex flex-wrap items-center justify-between gap-2">
+        <span>📂 <strong>قارئ الـ PDF المدمج:</strong> اضغطي «اختاري PDF» على أي كتاب ليرتبط بملفه من جهازكِ ويُحفظ محلياً في المتصفح (IndexedDB)، أو أضيفي رابط Google Drive / Firebase ليفتح مباشرة جوه الصفحة!</span>
+        <span id="pdfSavedCount" class="px-2.5 py-1 rounded-full bg-emerald-800 text-amber-200 font-black"></span>
+      </div>
+      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB: QUIZ -->
+    <section id="tab-quiz" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-emerald-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-black text-emerald-900 dark:text-amber-300">🎯 اختبارات التجويد والقراءات التفاعلية</h2>
+          <div id="quizScore" class="px-3.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-900 dark:text-amber-200 text-xs font-black">النتيجة: 0 / 0</div>
+        </div>
+        <div id="quizBox" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB: TEACHER STUDENT TRACKER -->
+    <section id="tab-teacher" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-emerald-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h2 class="text-lg font-black text-emerald-900 dark:text-amber-300">👩‍🏫 دفتر متابعة الطالبات (مع زر إصدار شهادة فورية لكل طالبة)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <input id="stName" placeholder="اسم الطالبة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="stGroup" placeholder="الحلقة" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="stProg" placeholder="مقدار الحفظ / المتن" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <input id="stGrade" placeholder="التقييم (ممتاز / جيد جداً)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+          <button onclick="addStudent()" class="py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-100 font-black text-xs">➕ إضافة الطالبة</button>
+        </div>
+        <div id="studentsList" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- BUILT-IN PDF READER MODAL -->
+  <div id="pdfModal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-2 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden border-2 border-amber-400 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-emerald-950 text-white">
+        <div class="font-black text-sm text-amber-200 truncate" id="pdfModalTitle">قارئ الكتب</div>
+        <div class="flex gap-2">
+          <a id="pdfExternalLink" href="#" target="_blank" class="px-3 py-1 rounded-xl bg-amber-400 text-emerald-950 text-xs font-black">↗️ فتح بنافذة جديدة</a>
+          <button onclick="closePdfModal()" class="px-3 py-1 rounded-xl bg-rose-600 text-white text-xs font-black">✕ إغلاق</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" class="w-full flex-1 bg-slate-100 border-0"></iframe>
+    </div>
+  </div>
+  <input type="file" id="bookPdfPicker" accept="application/pdf" class="hidden" onchange="handleBookPdfPick(event)" />
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-2xl bg-emerald-950 text-amber-200 border border-amber-400/50 text-xs font-black shadow-2xl hidden z-50"></div>
+
+  <script>
+    const TUHFAT = [["المقدمة", ["يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ ... دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي", "الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى ... مُحَمَّدٍ وَآلِهِ وَمَنْ تَلاَ", "وَبَعْدُ هَذَا النَّظْمُ لِلْمُرِيدِ ... فِي النُّونِ وَالتَّنْوِينِ وَالْمُدُودِ", "سَمَّيْتُهُ بِتُحْفَةِ الأَطْفَالِ ... عَنْ شَيْخِنَا الْمِيهِيِّ ذِي الْكَمَالِ", "أَرْجُو بِهِ أَنْ يَنْفَعَ الطُّلاَّبَا ... وَالأَجْرَ وَالْقَبُولَ وَالثَّوَابَا"], "يفتتح الناظم الشيخ سليمان الجمزوري منظومته بحمد الله والصلاة على النبي ﷺ، ويذكر أنه نظمها عن شيخه الميهي في أحكام النون والتنوين والمدود."], ["أحكام النون الساكنة والتنوين", ["لِلنُّونِ إِنْ تَسْكُنْ وَلِلتَّنْوِينِ ... أَرْبَعُ أَحْكَامٍ فَخُذْ تَبْيِينِي", "فَالأَوَّلُ الإِظْهَارُ قَبْلَ أَحْرُفِ ... لِلْحَلْقِ سِتٌّ رُتِّبَتْ فَلْتَعْرِفِ", "هَمْزٌ فَهَاءٌ ثُمَّ عَيْنٌ حَاءُ ... مُهْمَلَتَانِ ثُمَّ غَيْنٌ خَاءُ", "وَالثَّانِي إِدْغَامٌ بِسِتَّةٍ أَتَتْ ... فِي (يَرْمَلُونَ) عِنْدَهُمْ قَدْ ثَبَتَتْ", "لَكِنَّهَا قِسْمَانِ قِسْمٌ يُدْغَمَا ... فِيهِ بِغُنَّةٍ بِـ(يَنْمُو) عُلِمَا", "إِلاَّ إِذَا كَانَا بِكِلْمَةٍ فَلاَ ... تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلاَ", "وَالثَّانِي إِدْغَامٌ بِغَيْرِ غُنَّهْ ... فِي اللاَّمِ وَالرَّا ثُمَّ كَرِّرَنَّهْ", "وَالثَّالِثُ الإِقْلاَبُ عِنْدَ الْبَاءِ ... مِيمًا بِغُنَّةٍ مَعَ الإِخْفَاءِ", "وَالرَّابِعُ الإِخْفَاءُ عِنْدَ الْفَاضِلِ ... مِنَ الْحُرُوفِ وَاجِبٌ لِلْفَاضِلِ", "فِي خَمْسَةٍ مِنْ بَعْدِ عَشْرٍ رَمْزُهَا ... فِي كِلْمِ هَذَا الْبَيْتِ قَدْ ضَمَّنْتُهَا", "صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا ... دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا"], "الأحكام الأربعة: الإظهار الحلقي (6 حروف)، الإدغام في (يرملون) بغنة (ينمو) وبغير غنة (ل، ر) بشرط أن يكونا في كلمتين، الإقلاب عند الباء، والإخفاء الحقيقي عند 15 حرفاً مجموعة في أوائل بيت (صف ذا ثنا...)."], ["أحكام النون والميم المشددتين", ["وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا ... وَسَمِّ كُلاًّ حَرْفَ غُنَّةٍ بَدَا"], "تجب الغنة الأكمل بمقدار حركتين في كل نون مشددة أو ميم مشددة."], ["أحكام الميم الساكنة", ["وَالْمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الْهِجَا ... لاَ أَلِفٍ لَيِّنَةٍ لِذِي الْحِجَا", "أَحْكَامُهَا ثَلاَثَةٌ لِمَنْ ضَبَطْ ... إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ", "فَالأَوَّلُ الإِخْفَاءُ عِنْدَ الْبَاءِ ... وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ", "وَالثَّانِي إِدْغَامٌ بِمِثْلِهَا أَتَى ... وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى", "وَالثَّالِثُ الإِظْهَارُ فِي الْبَقِيَّهْ ... مِنْ أَحْرُفٍ وَسَمِّهَا شَفْوِيَّهْ", "وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي ... لِقُرْبِهَا وَالاتِّحَادِ فَاعْرِفِ"], "أحكام الميم الساكنة: الإخفاء الشفوي عند الباء، الإدغام الصغير عند الميم، والإظهار الشفوي عند باقي الحروف مع الحذر عند الواو والفاء."], ["حكم لام أل ولام الفعل", ["لِلاَمِ أَلْ حَالاَنِ قَبْلَ الأَحْرُفِ ... أُولاَهُمَا إِظْهَارُهَا فَلْتَعْرِفِ", "قَبْلَ أَرْبَعٍ مَعْ عَشْرَةٍ خُذْ عِلْمَهُ ... مِنِ (ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ)", "ثَانِيهِمَا إِدْغَامُهَا فِي أَرْبَعِ ... وَعَشْرَةٍ أَيْضًا وَرَمْزَهَا فَعِ", "طِبْ ثُمَّ صِلْ رَحْمًا تَفُزْ ضِفْ ذَا نِعَمْ ... دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ", "وَالاَّمُ الأُولَى سَمِّهَا قَمَرِيَّهْ ... وَالاَّمُ الأُخْرَى سَمِّهَا شَمْسِيَّهْ", "وَأَظْهِرَنَّ لاَمَ فِعْلٍ مُطْلَقَا ... فِي نَحْوِ قُلْ نَعَمْ وَقُلْنَا وَالْتَقَى"], "لام (أل) قمرية مظهرة عند 14 حرفاً (ابغ حجك وخف عقيمه)، وشمسية مدغمة عند 14 حرفاً في أوائل (طب ثم صل رحماً...). ولام الفعل تظهر مطلقاً إلا عند مثلها أو الراء."], ["المثلان والمتقاربان والمتجانسان", ["إِنْ فِي الصِّفَاتِ وَالْمَخَارِجِ اتَّفَقْ ... حَرْفَانِ فَالْمِثْلاَنِ فِيهِمَا أَحَقْ", "وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا ... وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا", "مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا ... فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا", "بِالْمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ ... أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ", "أَوْ حُرِّكَ الْحَرْفَانِ فِي كُلٍّ فَقُلْ ... كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالْمُثُلْ"], "تعريف المتماثلين والمتقاربين والمتجانسين، والفرق بين الصغير (الأول ساكن والثاني متحرك) والكبير (كلاهما متحرك)."], ["أقسام المد وأحكامه", ["وَالْمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ ... وَسَمِّ أَوَّلاً طَبِيعِيًّا وَهُوْ", "مَا لاَ تَوَقُّفٌ لَهُ عَلَى سَبَبْ ... وَلاَ بِدُونِهِ الْحُرُوفُ تُجْتَلَبْ", "بَلْ أَيُّ حَرْفٍ غَيْرِ هَمْزٍ أَوْ سُكُونْ ... جَا بَعْدَ مَدٍّ فَالطَّبِيعِيَّ يَكُونْ", "وَالآخَرُ الْفَرْعِيُّ مَوْقُوفٌ عَلَى ... سَبَبٍ كَهَمْزٍ أَوْ سُكُونٍ مُسْجَلاَ", "حُرُوفُهُ ثَلاَثَةٌ فَعِيهَا ... مِنْ لَفْظِ (وَايٍ) وَهْيَ فِي (نُوحِيهَا)", "وَالْكَسْرُ قَبْلَ الْيَا وَقَبْلَ الْوَاوِ ضَمْ ... شَرْطٌ وَفَتْحٌ قَبْلَ أَلْفٍ يُلْتَزَمْ", "وَاللِّينُ مِنْهَا الْيَا وَوَاوٌ سُكِّنَا ... إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا", "لِلْمَدِّ أَحْكَامٌ ثَلاَثَةٌ تَدُومْ ... وَهْيَ الْوُجُوبُ وَالْجَوَازُ وَاللُّزُومْ", "فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدّْ ... فِي كِلْمَةٍ وَذَا بِمُتَّصِلٍ يُعَدّْ", "وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ ... كُلٌّ بِكِلْمَةٍ وَهَذَا الْمُنْفَصِلْ", "وَمِثْلُ ذَا إِنْ عَرَضَ السُّكُونُ ... وَقْفًا كَتَعْلَمُونَ نَسْتَعِينُ", "أَوْ قُدِّمَ الْهَمْزُ عَلَى الْمَدِّ وَذَا ... بَدَلْ كَآمَنُوا وَإِيمَانًا خُذَا", "وَلاَزِمٌ إِنِ السُّكُونُ أُصِّلاَ ... وَصْلاً وَوَقْفًا بَعْدَ مَدٍّ طُوِّلاَ"], "المد أصلي (طبيعي حركتان) وفرعي بسبب همز أو سكون، وأحكامه الثلاثة: واجب (متصل)، جائز (منفصل، عارض للسكون، بدل)، ولازم."], ["أقسام المد اللازم", ["أَقْسَامُ لاَزِمٍ لَدَيْهِمْ أَرْبَعَهْ ... وَتِلْكَ كِلْمِيٌّ وَحَرْفِيٌّ مَعَهْ", "كِلاَهُمَا مُخَفَّفٌ مُثَقَّلُ ... فَهَذِهِ أَرْبَعَةٌ تُفَصَّلُ", "فَإِنْ بِكِلْمَةٍ سُكُونٌ اجْتَمَعْ ... مَعْ حَرْفِ مَدٍّ فَهْوَ كِلْمِيٌّ وَقَعْ", "أَوْ فِي ثُلاَثِيِّ الْحُرُوفِ وُجِدَا ... وَالْمَدُّ وَسْطُهُ فَحَرْفِيٌّ بَدَا", "كِلاَهُمَا مُثَقَّلٌ إِنْ أُدْغِمَا ... مُخَفَّفٌ كُلٌّ إِذَا لَمْ يُدْغَمَا", "وَاللاَّزِمُ الْحَرْفِيُّ أَوَّلَ السُّوَرْ ... وُجُودُهُ وَفِي ثَمَانٍ انْحَصَرْ", "يَجْمَعُهَا حُرُوفُ (كَمْ عَسَلْ نَقَصْ) ... وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصّْ", "وَمَا سِوَى الْحَرْفِ الثُّلاَثِي لاَ أَلِفْ ... فَمَدُّهُ مَدًّا طَبِيعِيًّا أُلِفْ", "وَذَاكَ أَيْضًا فِي فَوَاتِحِ السُّوَرْ ... فِي لَفْظِ (حَيٍّ طَاهِرٍ) قَدِ انْحَصَرْ", "وَيَجْمَعُ الْفَوَاتِحَ الأَرْبَعْ عَشَرْ ... (صِلْهُ سُحَيْرًا مَنْ قَطَعْكَ) ذَا اشْتَهَرْ"], "اللازم 4 أقسام: كلمي مثقل، كلمي مخفف، حرفي مثقل، حرفي مخفف (كلها 6 حركات)، وفواتح السور مجموعة في (صله سحيراً من قطعك)."], ["الخاتمة", ["وَتَمَّ ذَا النَّظْمُ بِحَمْدِ اللَّهِ ... عَلَى تَمَامِهِ بِلاَ تَنَاهِي", "أَبْيَاتُهُ نَدٌّ بَدَا لِذِي النُّهَى ... تَارِيخُهُ بُشْرَى لِمَنْ يُتْقِنُهَا", "ثُمَّ الصَّلاَةُ وَالسَّلاَمُ أَبَدَا ... عَلَى خِتَامِ الأَنْبِيَاءِ أَحْمَدَا", "وَآلِهِ وَصَحْبِهِ وَكُلِّ تَابِعِ ... وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ"], "عدد أبيات التحفة 61 بيتاً (نَدٌّ بَدَا بحساب الجُمَّل: ن=50، د=4، ب=2، د=4، أ=1 = 61)، وأُرِّخت عام 1198هـ."]];
+    const RULES_SECTIONS = [{"cat": "المبادئ العشرة والاستعاذة والبسملة", "source": "تحفة الأجاويد — الباب الأول", "icon": "🕋", "items": [{"t": "المبادئ العشرة لعلم التجويد", "k": "حكمه العملي: فرض عين", "d": "الحد (إخراج كل حرف من مخرجه وإعطاؤه حقه ومستحقه)، الموضوع (كلمات القرآن)، الثمرة (صون اللسان عن الخطأ)، الحكم (العلم فرض كفاية، والعمل فرض عين على كل مكلف)، النسبة، الفضل، الواضع (أئمة القراءة)، الاسم، الاستمداد (الكتاب والسنة والمشافهة)، المسائل."}, {"t": "اللحن الجلي والخفي", "k": "تغيير مبنى / تغيير أداء", "d": "اللحن الجلي: خطأ يطرأ على اللفظ فيخل بعرف القراءة أو المعنى (كتبديل حرف أو حركة) وحكمه حرام إذا تعمد أو قصر. اللحن الخفي: خطأ يخل بكمال الصفة والأداء (كترك غنة أو قصر مد) ويعرفه أهل الفن."}, {"t": "أركان القراءة الصحيحة ومراتبها", "k": "3 أركان • 3 مراتب", "d": "أركان القراءة: موافقة العربية بوجه، موافقة الرسم العثماني ولو احتمالاً، صحة السند والتواتر. مراتبها: التحقيق (بطء مع طمأنينة للتعليم)، التدوير (توسط)، الحدر (سرعة مع مراعاة الأحكام)."}, {"t": "الاستعاذة والبسملة وأوجههما", "k": "4 أوجه أول السورة • 4 بين السورتين", "d": "أول السورة: قطع الجميع، وصل الجميع، قطع الأول ووصل الثاني بالثالث، وصل الأول بالثاني وقطع الثالث. بين السورتين: ثلاثة جائزة (قطع الجميع، قطع الأول ووصل الثاني بالثالث، وصل الجميع) ووجه ممتنع (وصل آخر السورة بالبسملة ثم الوقف عليها). ومع سورة التوبة: 3 أوجه (الوقف، السكت، الوصل) بلا بسملة."}, {"t": "السكتات الست لحفص والتكبير", "k": "4 واجبة + 2 جائزة", "d": "السكتات الأربع الواجبة لحفص من الشاطبية: (عِوَجَا ۜ قَيِّمًا)، (مِنْ مَرْقَدِنَا ۜ هَٰذَا)، (مَنْ ۜ رَاقٍ)، (بَلْ ۜ رَانَ). والسكتتان الجائزتان: بين الأنفال وبراءة، و(مَالِيَهْ ۜ هَلَكَ) في الحاقة. والتكبير سنة عند ختم القرآن من أواخر الضحى إلى الناس على قول."}]}, {"cat": "النون والميم الساكنتين والمشددتين", "source": "تحفة الأطفال + الجديد في أصول التجويد (أ. عواطف)", "icon": "🌿", "items": [{"t": "النون الساكنة والتنوين", "k": "إظهار • إدغام • إقلاب • إخفاء", "d": "إظهار حلقي (ء، هـ، ع، ح، غ، خ). إدغام بغنة (ينمو) بشرط كلمتين (ويظهر في دنيا، بنيان، صنوان، قنوان). إدغام بغير غنة (ل، ر). إقلاب (ب) تقلب ميماً مخفاة بغنة. إخفاء حقيقي عند 15 حرفاً وتفخم الغنة مع حروف الاستعلاء (خص ضغط قظ)."}, {"t": "الميم الساكنة ومراتب الغنة", "k": "إخفاء شفوي • إدغام • إظهار", "d": "إخفاء شفوي عند الباء بغنة. إدغام مثلين صغير عند الميم بغنة. إظهار شفوي عند باقي الحروف (أشد عند الواو والفاء). ومراتب الغنة أربع: أكمل ما تكون (المشدد والمدغم الكامل)، كاملة (المخفى والمقلب)، ناقصة (الساكن المظهر)، أنقص ما تكون (المتحرك)."}]}, {"cat": "صفات الحروف وأزمنة السواكن", "source": "ملف صفات الحروف (27 صفحة)", "icon": "💎", "items": [{"t": "الصفات التي لها ضد (10 صفات)", "k": "الهمس/الجهر • الشدة/الرخاوة/البينية", "d": "الهمس (فحثه شخص سكت) × الجهر. الشدة (أجد قط بكت) والبينية (لن عمر) × الرخاوة. الاستعلاء (خص ضغط قظ) × الاستفال. الإطباق (ص، ض، ط، ظ) × الانفتاح. الإذلاق (فر من لب) × الإصمات."}, {"t": "الصفات التي لا ضد لها (7 صفات)", "k": "الصفير • القلقلة • اللين • الانحراف", "d": "الصفير (ص، ز، س). القلقلة (قطب جد) ومراتبها: كبرى (موقوف مشدد)، وسطى (موقوف غير مشدد)، صغرى (ساكن موصول). اللين (و، ي ساكنتين مفتوح ما قبلهما). الانحراف (ل، ر). التكرير (ر). التفشي (ش). الاستطالة (ض)."}, {"t": "قياس أزمنة الحروف الساكنة", "k": "الرخو > البيني > الشديد", "d": "الحروف المتحركة متساوية الزمن في المرتبة الواحدة، أما الساكنة فأطولها الرخوة ثم البينية (لن عمر) ثم الشديدة (أجد قط بكت). مثال استخراج صفات حرف الراء: جهر، بينية، استفال، انفتاح، إذلاق، انحراف، تكرير."}, {"t": "تطبيق عملي: سورة الطارق", "k": "تدريب استخراج الصفات", "d": "مراجعة القلقلة في (الطَّارِقِ، النَّجْمُ، الثَّاقِبُ، الصُّلْبِ، التَّرَائِبِ)، والتفشي في (الشَّمَائِل)، والاستطالة عند قراءة الضاد، مع ضبط أزمنة السواكن."}]}, {"cat": "المد والقصر وأخطاء المدود وعلاجها", "source": "تحفة الأجاويد (باب المد) + د. فاطمة الشيخ", "icon": "⏳", "items": [{"t": "أقسام المد وقاعدة أقوى السببين", "k": "لازم > متصل > عارض > منفصل > بدل", "d": "إذا اجتمع سببان للمد على حرف مد واحد عُمِل بالأقوى وأُلغي الأضعف. الترتيب: اللازم (6) أقوى، ثم المتصل (4–5)، ثم العارض للسكون (2/4/6)، ثم المنفصل (4–5)، ثم البدل (2)."}, {"t": "مقارنة طرق الشاطبية والطيبة لحفص", "k": "الفيل من المصباح / روضة الحفاظ / زرعان", "d": "في طيبة النشر: قصر المنفصل (حركتين) له تحريرات خاصة مقارنة بتوسطه (4–5) من الشاطبية. من أشهر طرق قصر المنفصل: طريق الفيل من المصباح، الفيل من روضة الحفاظ، وطريق زرعان من روضة الحفاظ (مع التزام عدم الغنة في اللام والراء، وعدم الإدغام في ألم نخلقكم بحسب الطريق)."}, {"t": "أخطاء المدود الأربعة العامة + علاج الخنخنة", "k": "د. فاطمة الشيخ", "d": "الأخطاء الأربعة: زيادة أو إنقاص زمن المد، خلط صوت المد بالغنة (الخنخنة)، عدم إتمام الحركة قبل حرف المد، والانتهاء بهمزة أو هاء عند الوقف. وعلاج الخنخنة في 6 خطوات: إمساك الأنف للتأكد من خروج الهواء من الفم لا الخيشوم، التدرج بفتح الفم للألف، ضم الشفتين جيداً للواو، خفض الفك للياء، التدريب على حروف المد مفردة ثم في كلمات، وعدم مجاورة النون والميم بتساهل."}, {"t": "أخطاء الألف والواو والياء + الفتح والتقليل والإمالة", "k": "جودة تصحيح التلاوة", "d": "الألف تتبع ما قبلها تفخيماً وترقيقاً ويُحذر من إمالتها عند غير الممال أو تفخيمها بعد مرقق. الواو تحتاج ضم الشفتين مع تجويف. الياء تحتاج خفض الفك وارتفاع وسط اللسان. والفتح (نطق الألف خالصة) هو الأصل عند حفص (إلا مجراها بالإمالة الكبرى)، والتقليل (بين الفتح والإمالة) مشهور عند ورش وقالون."}]}, {"cat": "الوقف والابتداء والرسم العثماني", "source": "تحفة الأجاويد الباب الخامس + باب الرسم العثماني", "icon": "🛑", "items": [{"t": "أنواع الوقف: التام والكافي والحسن والقبيح", "k": "أساس الفهم والتدبر", "d": "الوقف التام: يتم الكلام ولا يتعلق بما بعده لفظاً ولا معنى (يُبتدأ بما بعده). الكافي: يتم لفظاً ويتعلق معنى (يُبتدأ بما بعده). الحسن: يتم لفظاً ويتعلق لفظاً ومعنى (يُقف ولا يُبتدأ بما بعده إلا رأس آية). القبيح: لا يتم لا لفظاً ولا معنى (لا يُوقف عليه إلا لضرورة ويُعاد)."}, {"t": "وقف جبريل (17 موضعاً) ووقف التعانق", "k": "علامة (∴ ... ∴)", "d": "وقف التعانق: علامة ثلاث نقاط في موضعين؛ إذا وقفت على الأول لم تقف على الثاني والعكس (مثل: لَا رَيْبَ ۛ فِيهِ ۛ هُدًى). ووقف جبريل مواضع مأثورة في التلاوة كقوله تعالى: (فَاسْتَبِقُوا الْخَيْرَاتِ) و(قُلْ هَٰذِهِ سَبِيلِي أَدْعُو إِلَى اللَّهِ)."}, {"t": "الروم والإشمام", "k": "أحوال أواخر الكلم عند الوقف", "d": "الروم: خفض الصوت بالحركة (يذهب ثلثا الصوت ويبقى ثلثه) ويكون في المضموم والمكسور. الإشمام: ضم الشفتين بعيد إسكان الحرف من غير صوت ويكون في المضموم فقط. كلاهما لا يدخل المفتوح ولا هاء التأنيث ولا ميم الجمع ولا الساكن الأصلي."}, {"t": "قواعد الرسم العثماني الستة", "k": "خرائط ذهنية", "d": "1) الحذف (الألف، الواو، الياء، اللام، النون). 2) الزيادة (الألف، الواو، الياء). 3) البدل (إبدال الألف واواً أو ياءً نحو الصلوة والزكوة). 4) الهمز (قواعد كتابته). 5) الفصل والوصل (المقطوع والموصول مثل إن لم / إلّا، فيما / في ما). 6) ما فيه قراءتان فرسم على إحداهما."}]}, {"cat": "منهج «الفتوحات الربانية» و«الجديد في أصول التجويد»", "source": "أ. عواطف (18 فصلاً) + أكاديمية الفتح (13 محاضرة)", "icon": "📘", "items": [{"t": "خريطة الـ 18 فصلاً — أ. عواطف محمد حماد المرسي", "k": "دار المثقف • 262 صفحة", "d": "يغطي الكتاب كاملاً: مقدمات التجويد، الاستعاذة والبسملة، المخارج والصفات، التفخيم والترقيق، النون والميم الساكنتين والمشددتين، اللامات السواكن، التقاء الساكنين، همزتا الوصل والقطع، العلاقات بين الحروف، المد والقصر، الوقف والابتداء، هاء الكناية، الرسم العثماني، السكتات والكلمات الخاصة لحفص، ومواضع الاختبار."}, {"t": "منهج التهجي وتوزيع الـ 13 محاضرة — الفتوحات الربانية", "k": "أكاديمية الفتح العالمية • 128 صفحة", "d": "أسلوب عملي للمبتدئات والأطفال: قراءة الكلمة بالتهجي مع ذكر الحكم والشاهد من التحفة فور وروده، وتطبيق ذلك على قصار السور (الفاتحة ثم المعوذات وجزء عم)، مع توزيع منهجي على 13 محاضرة منظمة."}]}];
+    const QIRAAT = {"compare": [["الباب / الحكم", "حفص عن عاصم", "ورش عن نافع", "قالون عن نافع"], ["البسملة بين السورتين", "البسملة (عدا الأنفال وبراءة)", "السكت والوصل والبسملة (ثلاثة أوجه)", "البسملة (عدا الأنفال وبراءة)"], ["المد المنفصل", "4–5 حركات (توسط الشاطبية)", "6 حركات (الإشباع)", "وجهان: القصر (2) والتوسط (4)"], ["المد المتصل", "4–5 حركات", "6 حركات (الإشباع)", "التوسط (4 حركات)"], ["المد البدل", "حركتان فقط", "3 أوجه: قصر (2) توسط (4) إشباع (6)", "حركتان فقط"], ["ميم الجمع قبل متحرك", "الإسكان دائماً", "الصلة بالواو قبل همزة القطع فقط (6 حركات)", "وجهان: الإسكان والصلة (بلا مد إلا قبل همزة)"], ["الهمزتان من كلمة", "التحقيق دائماً (عدا أأعجمي بالتسهيل)", "تسهيل الثانية أو إبدالها حرف مد (مع التثليث)", "إدخال ألف + تسهيل الثانية (في نحو أأنذرتهم)"], ["الهمز المفرد الساكن", "التحقيق (عدا مواضع)", "الإبدال حرف مد (ما عدا الإيواء)", "التحقيق (مع استثناءات يسيرة)"], ["النقل (حركة الهمز للساكن)", "لا ينقل (إلا بئس الاسم في البدء)", "ينقل للساكن الصحيح المنفصل (قد أفلح)", "لا ينقل (عدا مواضع نحو ردا / الآن)"], ["الفتح والتقليل والإمالة", "الفتح (وإمالة مجراها فقط)", "التقليل في ذوات الياء + أوجه البدل", "الفتح (والتقليل في لفظ التوراة بخلف)"], ["الراءات واللامات", "لا يغلظ اللام (عدا لفظ الجلالة)", "ترقيق الراء المفتوحة بعد كسر/ياء + تغليظ اللام المفتوحة بعد (ص، ط، ظ)", "كحفص غالباً (مع فروق في كلمات)"]], "hafs": ["1. السند المتصل للإمام حفص بن سليمان الكوفي (90–180هـ).", "2. فضل تلاوة القرآن الكريم وآداب حامل القرآن.", "3. التعريف بالإمام عاصم بن أبي النجود وتلميذه حفص.", "4. تعريف علم التجويد، وحكمه، وثمرته.", "5. مراتب التلاوة الثلاث: التحقيق، التدوير، الحدر.", "6. اللحن الجلي واللحن الخفي وأمثلتهم.", "7. الاستعاذة وصيغها الأربع وأحوال الجهر والإخفاء.", "8. البسملة: 4 أوجه أول السورة، 4 بين السورتين (3 جائزة + 1 ممتنع)، و3 أوجه مع سورة التوبة.", "9. أحكام النون الساكنة والتنوين وأقسام الإدغام والإقلاب والإخفاء مع أبيات التحفة.", "10. أحكام الميم الساكنة ومراتب الغنة الأربع مع التطبيقات.", "11. باب المد والقصر وأحوال هاء الكناية وأقسام المد اللازم وقاعدة أقوى السببين.", "12. باب همزة الوصل مع أبيات المقدمة الجزرية.", "13. باب التقاء الساكنين (بالكسر، بالفتح، بالضم، أو بالحذف)."], "warsh": ["1. السند والتعريف بالإمام نافع والإمام ورش (عثمان بن سعيد المصري، 110–197هـ).", "2. البسملة وأوجه بين السورتين (البسملة، السكت، الوصل) وتحريرات الأربعة بين السورتين.", "3. ميم الجمع: صلة ميم الجمع قبل همزة القطع فقط مع الإشباع.", "4. هاء الكناية (يؤده، يأته، يتقه، أرجه...).", "5. المد والقصر: إشباع المتصل والمنفصل، تثليث البدل (2/4/6)، ومد اللين المهموز (4/6).", "6. الهمزتين من كلمة (التسهيل أو الإبدال مع الإشباع/القصر عند السكون).", "7. الهمزتين من كلمتين (المتفقتان والمختلفتان في الحركة).", "8. الهمز المفرد الساكن والمتحرك (الإبدال).", "9. باب النقل (نقل حركة الهمزة إلى الساكن قبلها — مثل قدَ افلح، منَ آمن، الأرض).", "10. باب الفتح والتقليل والإمالة (ذوات الياء، الراءات، ها، يا، طه، التوراة) وتحريراتها مع البدل.", "11. باب ترقيق الراءات وأسبابها واستثناءاتها (مثل: إعراض، ذكراً، ستراً، حيران).", "12. باب تغليظ اللامات (المفتوحة بعد ص/ط/ظ مفتوحة أو ساكنة نحو الصلاة، الطلاق، ظلموا).", "13. ياءات الإضافة وياءات الزوائد.", "14. باب الإدغام والإظهار (مثل قد + الضاد/الظاء، د + ت...).", "15. باب الاستفهام المكرر (مواضعه).", "16. تحريرات اجتماع البدل + ذوات الياء + اللين المهموز في آية واحدة.", "17. الكلمات المطردة التي خالف فيها ورش حفصاً.", "18. تدريبات واختبارات عملية شاملة في أصول ورش."], "qalun": ["1. السند والتعريف بالإمام قالون (عيسى بن مينا المدني، 120–220هـ — لقب به لجودة قراءته).", "2. البسملة وأوجه بين السورتين (كحفص).", "3. المد والقصر: قصر المنفصل (2) أو توسطه (4)، وتوسط المتصل (4).", "4. ميم الجمع وتحريراتها الأربعة مع المنفصل (سكون + قصر، سكون + توسط، صلة + قصر، صلة + توسط).", "5. باب التقاء الساكنين (كسر أو ضم بحسب حركة ثالث الفعل).", "6. السكت والإدراج (لا سكت لقالون في السكتات الأربع لحفص).", "7. الإشمام في (سيء وسيئت) ولفظ (قيل وغيض).", "8. إسكان الهاء في لفظ (هُوَ، هِيَ) بعد الواو والفاء واللام (فَهْوَ، وَهْيَ، لَهْوَ).", "9. الهمزتين من كلمة (إدخال ألف بينهما مع تسهيل الثانية).", "10. الهمزتين من كلمتين (إسقاط الأولى أو تسهيلها أو إبدالها).", "11. الهمز المفرد (إبدالاً وحذفاً وهمزاً ونقلاً وتسهيلاً مع تحريرات: هأنتم).", "12. الاستفهام المكرر (11 موضعاً في القرآن الكريم).", "13. الفتح والإمالة والتقليل ولفظ (التوراة) وتحريراته.", "14. الألفات السبعة ولفظ (أنا) — إثبات ألف أنا قبل همزة مفتوحة أو مضمومة.", "15. الإظهار والإدغام وهاء الكناية.", "16. ياءات الإضافة (876 موضعاً) وياءات الزوائد (122 موضعاً).", "17. الكلمات المطردة التي خالف فيها قالون حفصاً وجدول صفحات اختبار مهمة."]};
+    const ADHKAR = [{"cat": "الصباح والمساء", "target": 1, "src": "أذكار الصباح والمساء (صحيح)", "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ: ﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...﴾ (آية الكرسي)."}, {"cat": "الصباح والمساء", "target": 3, "src": "أذكار الصباح والمساء (أبو داود والترمذي)", "text": "قراءة سورة الإخلاص والمعوذتين (الفلق والناس) ثلاث مرات صباحاً ومساءً."}, {"cat": "الصباح والمساء", "target": 1, "src": "أذكار الصباح والمساء (مسلم)", "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ (أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ)، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ."}, {"cat": "الصباح والمساء", "target": 1, "src": "سيد الاستغفار (البخاري)", "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ."}, {"cat": "الصباح والمساء", "target": 3, "src": "أذكار الصباح والمساء (أحمد وأبو داود)", "text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا."}, {"cat": "الصباح والمساء", "target": 3, "src": "أذكار الصباح والمساء (أبو داود والترمذي)", "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ."}, {"cat": "الصباح والمساء", "target": 4, "src": "أذكار الصباح والمساء (أبو داود)", "text": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ."}, {"cat": "الصباح والمساء", "target": 7, "src": "أذكار الصباح والمساء", "text": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ."}, {"cat": "الصباح والمساء", "target": 3, "src": "أذكار الصباح والمساء (البخاري في الأدب المفرد)", "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ."}, {"cat": "الصباح والمساء", "target": 100, "src": "الصحيحين (أفضل الأذكار)", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ."}, {"cat": "اليوم والليلة وفضائل القرآن", "target": 1, "src": "الصحيح المسند — الشيخ مصطفى العدوي", "text": "عند النوم: بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ."}, {"cat": "اليوم والليلة وفضائل القرآن", "target": 1, "src": "الصحيح المسند — الشيخ مصطفى العدوي", "text": "عند الاستيقاظ: الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ."}, {"cat": "اليوم والليلة وفضائل القرآن", "target": 1, "src": "الصحيح المسند — فضائل القرآن", "text": "قال ﷺ: «الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ»."}, {"cat": "اليوم والليلة وفضائل القرآن", "target": 1, "src": "الصحيح المسند — فضائل القرآن", "text": "قال ﷺ: «اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ»."}, {"cat": "أوراد أهل السنة والجماعة", "target": 1, "src": "مؤيد حمدان / تقديم الشيخ عثمان الخميس", "text": "الأوراد الثمانية المعتمدة: 1) ورد الاستيقاظ من النوم، 2) أذكار الصباح والمساء، 3) أذكار بعد الصلوات المفروضة، 4) أذكار دخول وخروج المنزل والمسجد، 5) أذكار الطعام والشراب، 6) أذكار النوم، 7) أوراد الاستغفار والصلاة على النبي ﷺ، 8) أوراد التسبيح والتحميد والتهليل والتكبير."}, {"cat": "أوراد أهل السنة والجماعة", "target": 10, "src": "أوراد أهل السنة (صحيح مسلم)", "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ (من صلى عليّ عشراً حين يصبح وعشراً حين يمسي أدركته شفاعتي)."}, {"cat": "التسبيح والمناجاة والثناء", "target": 3, "src": "تسبيح ومناجاة وثناء — د. محمد موسى الشريف", "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ."}, {"cat": "التسبيح والمناجاة والثناء", "target": 3, "src": "تسبيح ومناجاة وثناء — أسماء الله الحسنى", "text": "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ."}, {"cat": "التسبيح والمناجاة والثناء", "target": 1, "src": "تسبيح ومناجاة وثناء — مناجاة السلف", "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ."}];
+    const DUAS = [{"cat": "أدعية القرآن الكريم", "src": "جوامع الدعاء 2 (الجريسي) — الفاتحة", "text": "﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ * صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ﴾"}, {"cat": "أدعية القرآن الكريم", "src": "جوامع الدعاء 2 (الجريسي) — البقرة 201", "text": "﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾"}, {"cat": "أدعية القرآن الكريم", "src": "جوامع الدعاء 2 — آل عمران 8", "text": "﴿رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ﴾"}, {"cat": "أدعية القرآن الكريم", "src": "جوامع الدعاء 2 — طه 114", "text": "﴿رَبِّ زِدْنِي عِلْمًا﴾"}, {"cat": "أدعية القرآن الكريم", "src": "جوامع الدعاء 2 — إبراهيم 40", "text": "﴿رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ﴾"}, {"cat": "أدعية القرآن الكريم", "src": "جوامع الدعاء 2 — الفرقان 74", "text": "﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا﴾"}, {"cat": "أدعية القرآن الكريم", "src": "جوامع الدعاء 2 — الأنبياء 87", "text": "﴿لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ﴾"}, {"cat": "جوامع الدعاء من السنة", "src": "بطاقات jawami.pdf + البخاري ومسلم (الراجحي)", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى."}, {"cat": "جوامع الدعاء من السنة", "src": "جوامع البخاري ومسلم — مؤسسة الراجحي", "text": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ."}, {"cat": "جوامع الدعاء من السنة", "src": "جوامع الدعاء 2 (الجريسي) — مسلم", "text": "اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ."}, {"cat": "جوامع الدعاء من السنة", "src": "بطاقات jawami.pdf — صحيح مسلم", "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ."}, {"cat": "جوامع الدعاء من السنة", "src": "جوامع الدعاء 2 — الترمذي وابن ماجه", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ."}, {"cat": "100 دعاء من الكتاب والسنة", "src": "الشيخ محمد صالح المنجد — طلب العلم", "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا."}, {"cat": "100 دعاء من الكتاب والسنة", "src": "الشيخ محمد صالح المنجد — الثبات والهداية", "text": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ."}, {"cat": "100 دعاء من الكتاب والسنة", "src": "الشيخ محمد صالح المنجد — العفو والعافية", "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي."}, {"cat": "100 دعاء من الكتاب والسنة", "src": "الشيخ محمد صالح المنجد — القبول والإعانة", "text": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ."}, {"cat": "100 دعاء من الكتاب والسنة", "src": "الشيخ محمد صالح المنجد — تفريج الكرب", "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ."}, {"cat": "40 ذكراً ودعاءً مشروحة", "src": "د. عبد الله الفريح — مجموعة اقتداء", "text": "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا. (التطبيق: يُقال عند بداية جلسة العلم أو التحفيظ لاستحضار الإخلاص والبركة في الفهم)."}, {"cat": "40 ذكراً ودعاءً مشروحة", "src": "د. عبد الله الفريح — مجموعة اقتداء", "text": "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا. (التطبيق: دواء لضعف الهمة ووساوس النفس، وفيه تبرؤ من الحول والقوة)."}, {"cat": "آداب الدعاء و11 موطناً للإجابة", "src": "جوامع الدعاء 2 (الجريسي)", "text": "آداب وشروط الدعاء: الإخلاص، البدء بالحمد والثناء على الله ثم الصلاة على النبي ﷺ، حضور القلب واليقين بالإجابة، تجنب الاستعجال، وتحرّي الحلال الطيب."}, {"cat": "آداب الدعاء و11 موطناً للإجابة", "src": "جوامع الدعاء 2 — المواطن المختصة بالإجابة", "text": "من الـ 11 موطناً لإجابة الدعاء: جوف الليل الآخر (وقت السحر)، في السجود، بين الأذان والإقامة، آخر ساعة من عصر الجمعة، عند نزول الغيث، عند الإفطار للصائم، ودعاء الوالد لولده."}];
+    const BOOKS = [["التجويد والمخارج", "كتاب أ. عواطف بالمصادر (الجديد في أصول التجويد)", "عواطف محمد حماد المرسي — دار المثقف (262 ص)", "18 فصلاً كاملاً وموثقاً في أصول علم التجويد"], ["التجويد والمخارج", "تحفة الأجاويد — الباب الأول", "40 صفحة", "المبادئ العشرة، اللحن، الاستعاذة والبسملة، السكتات الست، التكبير"], ["التجويد والمخارج", "تحفة الأجاويد — الباب الثاني", "24 صفحة", "مخارج الحروف الأصلية الخمسة وصور منظارية للحنجرة"], ["التجويد والمخارج", "تحفة الأجاويد — الباب الخامس", "40 صفحة", "الوقف والابتداء، الروم والإشمام، وقف جبريل، وقف التعانق"], ["التجويد والمخارج", "تحفة الأجاويد — باب المد والقصر", "26 صفحة", "أقوى السببين ومقارنة الشاطبية والطيبة (الفيل وزرعان)"], ["التجويد والمخارج", "مخارج الحروف العربية (الأطلس المصوّر)", "د. أيمن رشدي سويد ود. عادل أبو شعر (34 ص)", "أطلس تشريحي ملون للأسنان واللسان والحنك والضاد والراء"], ["التجويد والمخارج", "آلية خروج الحروف العربية", "أ/ أم يوسف، أ/ شيماء مصطفى، الكاتبة فاطمة أسامة (6 ص)", "جداول آلية خروج كل حرف عربي"], ["التجويد والمخارج", "صفات الحروف", "27 صفحة", "الصفات الـ17، أزمنة السواكن، القلقلة، مثال الراء، سورة الطارق"], ["التجويد والمخارج", "أخطاء المدود وكيفية علاجها", "د. فاطمة الشيخ (17 ص)", "الأخطاء الـ4، علاج الخنخنة في 6 خطوات، الفتح والتقليل والإمالة"], ["التجويد والمخارج", "باب الرسم العثماني", "8 صفحات", "خرائط ذهنية لقواعد الرسم العثماني الستة"], ["المتون والشروح", "كتاب الفتوحات الربانية (دورة أونلاين)", "أكاديمية الفتح العالمية (128 ص)", "التهجي بالشاهد، قصار السور، متن تحفة الأطفال كاملاً (61 بيتاً)، 13 محاضرة"], ["المتون والشروح", "شرح تحفة الأطفال للمبتدئين", "جمال بن إبراهيم القرش (114 ص)", "شرح التحفة مع أسئلة استدلال وجداول وتطبيقات"], ["أصول القراءات الثلاث", "ملخص أصول رواية حفص عن عاصم", "أ. جهاد جاسر أبو مصطفى وأ. عدلي بكر الغول (11 ص)", "13 باباً مصوراً مع أبيات التحفة والجزرية"], ["أصول القراءات الثلاث", "ملخص أصول رواية ورش عن نافع", "أ. جهاد جاسر أبو مصطفى وأ. عدلي بكر الغول (13 ص)", "18 باباً مع تحريرات كاملة"], ["أصول القراءات الثلاث", "ملخص أصول رواية قالون عن نافع", "أ. جهاد جاسر أبو مصطفى وأ. عدلي بكر الغول (9 ص)", "17 باباً وتحريرات ميم الجمع وهأنتم والتوراة"], ["الأذكار والأوراد", "أذكار الصباح والمساء", "7 صفحات", "كاملة بالتكرارات والتخريج الصحيح"], ["الأذكار والأوراد", "الصحيح المسند من أذكار اليوم والليلة", "مصطفى بن العدوي / مراجعة مقبل الوادعي (470 ص)", "693 حديثاً في الأذكار وفضائل القرآن وآدابه"], ["الأذكار والأوراد", "أوراد أهل السنة والجماعة", "مؤيد عبد الفتاح حمدان / تقديم الشيخ عثمان الخميس (80 ص)", "8 أوراد معتمدة مع تخريج الأحاديث"], ["الأذكار والأوراد", "تسبيح ومناجاة وثناء على ملك الأرض", "د. محمد بن حسن عقيل موسى الشريف (229 ص)", "أسماء الله الحسنى ومناجاة وثناء من القرآن والسنة والسلف"], ["الأدعية وجوامع الدعاء", "100 دعاء من الكتاب والسنة", "محمد صالح المنجد (56 ص)", "100 دعاء مقسمة بالموضوع وتوسلات الدعاء"], ["الأدعية وجوامع الدعاء", "جوامع الدعاء 2", "د. خالد الجريسي / تقديم الشيخ ابن جبرين (153 ص)", "أدعية القرآن مرتبة + 73 دعاءً من السنة + 11 موطناً للإجابة"], ["الأدعية وجوامع الدعاء", "بطاقات من جوامع دعاء النبي ﷺ (jawami)", "مجالس الذكر (50 ص)", "50 بطاقة دعاء نبوي مشكّلة بالتخريج"], ["الأدعية وجوامع الدعاء", "جوامع الدعاء مما أخرجه البخاري ومسلم", "مؤسسة عبد العزيز الراجحي الوقفية (صفحة واحدة)", "ملخص جامع للأدعية المتفق عليها"], ["الأدعية وجوامع الدعاء", "40 ذكراً من صحيح الدعاء والثناء", "د. عبد الله بن حمود الفريح (45 ص)", "مشروحة مع التعليق والتطبيقات العملية"], ["طلب العلم", "رسالة ورثة الأنبياء", "الحافظ ابن رجب الحنبلي (60 ص)", "فضل طلب العلم وصفة العلماء الربانيين ومكانة المعلم"]];
+    const QUIZ = [{"q": "ما حكم العمل بعلم التجويد عموماً على كل مكلف؟", "opts": ["فرض كفاية", "فرض عين", "سنة مؤكدة", "مباح"], "ans": 1, "ex": "العلم بالتجويد فرض كفاية، أما العمل به وتطبيقه عند القراءة ففرض عين على كل مكلف."}, {"q": "كم عدد أبيات منظومة تحفة الأطفال للشيخ سليمان الجمزوري؟", "opts": ["50 بيتاً", "61 بيتاً", "107 أبيات", "73 بيتاً"], "ans": 1, "ex": "عدد أبياتها 61 بيتاً (نَدٌّ بَدَا بحساب الجُمَّل)."}, {"q": "أي الأخطاء التالية يُسمى «الخنخنة»؟", "opts": ["إطالة المد أكثر من اللازم", "خلط صوت المد بالغنة من الخيشوم", "ترك القلقلة", "ترقيق الراء المفخمة"], "ans": 1, "ex": "الخنخنة هي خروج جزء من صوت المد من الأنف (الخيشوم)، وتعالج بالخطوات الست لد. فاطمة الشيخ."}, {"q": "ما أقوى أسباب المد حسب قاعدة «أقوى السببين»؟", "opts": ["المد المنفصل", "المد البدل", "المد المتصل", "المد اللازم"], "ans": 3, "ex": "الترتيب: لازم (6) > متصل (4–5) > عارض > منفصل > بدل."}, {"q": "ما مقدار المد المنفصل عند الإمام ورش عن نافع؟", "opts": ["حركتان فقط", "4 حركات", "6 حركات (الإشباع)", "3 أوجه"], "ans": 2, "ex": "يمد ورش المتصل والمنفصل 6 حركات (الإشباع)، ويثلّث البدل (2/4/6)."}, {"q": "ما المقصود بالوجهين في ميم الجمع عند الإمام قالون عن نافع؟", "opts": ["الفتح والتقليل", "الإسكان والصلة بالواو", "الإخفاء والإظهار", "السكت والإدراج"], "ans": 1, "ex": "لقالون في ميم الجمع قبل متحرك وجهان: الإسكان والصلة بالواو (ولها 4 تحريرات مع المنفصل)."}, {"q": "ما الوقف الذي يتم به اللفظ والمعنى ولا يتعلق بما بعده لفظاً ولا معنى؟", "opts": ["الوقف الكافي", "الوقف الحسن", "الوقف التام", "الوقف القبيح"], "ans": 2, "ex": "الوقف التام هو الذي لا يتعلق بما بعده لا لفظاً ولا معنى ويُبتدأ بما بعده."}, {"q": "في أي حرف يكون التفشي؟", "opts": ["الضاد", "الشين", "الراء", "الصاد"], "ans": 1, "ex": "التفشي (انتشار الهواء في الفم) صفة خاصة بحرف الشين، أما الاستطالة فللضاد."}, {"q": "ما السكتات الأربع الواجبة لحفص من طريق الشاطبية؟", "opts": ["عوجا / مرقدنا / من راق / بل ران", "الأنفال / التوبة / ماليه / هلك", "يس / ن / ص / ق", "طه / حم / الم / الر"], "ans": 0, "ex": "السكتات الأربع الواجبة هي: عوجا قيما، مرقدنا هذا، من راق، بل ران."}, {"q": "أي مما يلي من حروف البينية (التوسط)؟", "opts": ["أجد قط بكت", "فحثه شخص سكت", "لن عمر", "خص ضغط قظ"], "ans": 2, "ex": "حروف البينية مجموعة في قولهم (لن عمر) وزمن ساكنها متوسط بين الرخو والشديد."}, {"q": "متى يكون حرف اللام مغلظاً عند الإمام ورش؟", "opts": ["إذا كان ساكناً دائماً", "إذا فتح بعد ص أو ط أو ظ مفتوحة أو ساكنة", "إذا جاء بعد همزة", "إذا جاء في آخر الكلمة فقط"], "ans": 1, "ex": "يغلظ ورش اللام المفتوحة إذا سبقها ص أو ط أو ظ مفتوحة أو ساكنة (نحو الصلاة، الطلاق، ظلموا)."}, {"q": "من مؤلف «رسالة ورثة الأنبياء» المرفقة بالمكتبة؟", "opts": ["الإمام ابن الجزري", "الحافظ ابن رجب الحنبلي", "الشيخ سليمان الجمزوري", "د. أيمن رشدي سويد"], "ans": 1, "ex": "الرسالة للحافظ ابن رجب الحنبلي، في بيان فضل طلب العلم وصفة العلماء الربانيين."}];
+
+    let voiceRate = 0.86, voicePitch = 0.96;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+    function copyText(txt, msg) {
+      navigator.clipboard?.writeText(txt).then(() => toast(msg || 'تم النسخ!')).catch(() => toast(msg || 'حدّدي النص للنسخ'));
+    }
+
+    // ===== SMART NATURAL ARABIC VOICE ENGINE =====
+    let availableVoices = [];
+    function scoreArabicVoice(v) {
+      let s = 0;
+      const n = (v.name || '') + ' ' + (v.voiceURI || '');
+      const l = (v.lang || '').toLowerCase();
+      if (!l.startsWith('ar')) return -100;
+      if (/natural|neural|online|premium|enhanced/i.test(n)) s += 50;
+      if (/google/i.test(n)) s += 30;
+      if (/salma|shakir|hamed|zariyah|fatima|tariq|layla|mariam|majed|naayf/i.test(n)) s += 25;
+      if (/ar-eg|ar-sa/i.test(l)) s += 15;
+      return s;
+    }
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('ar'));
+      availableVoices.sort((a, b) => scoreArabicVoice(b) - scoreArabicVoice(a));
+      const sel = document.getElementById('voiceSelect');
+      if (!sel) return;
+      if (!availableVoices.length) {
+        sel.innerHTML = '<option value="">الصوت العربي الافتراضي للمتصفح</option>';
+        return;
+      }
+      sel.innerHTML = availableVoices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+      setTimeout(populateVoices, 200);
+    }
+    function setVoicePreset(r, p, btn) {
+      voiceRate = r; voicePitch = p;
+      document.querySelectorAll('.vp-btn').forEach(b => { b.classList.remove('bg-amber-400','text-emerald-950','font-black'); b.classList.add('bg-white/15'); });
+      btn.classList.remove('bg-white/15'); btn.classList.add('bg-amber-400','text-emerald-950','font-black');
+    }
+    function speakText(txt) {
+      if (!('speechSynthesis' in window)) { toast('المتصفح لا يدعم النطق الآلي'); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'ar-EG'; u.rate = voiceRate; u.pitch = voicePitch;
+      const sel = document.getElementById('voiceSelect');
+      const idx = sel && sel.value !== '' ? parseInt(sel.value) : 0;
+      if (availableVoices[idx]) u.voice = availableVoices[idx];
+      window.speechSynthesis.speak(u);
+    }
+    function speakAr(txt) { speakText(txt); }
+
+    // ===== TABS =====
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + id)?.classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      if (id === 'makharij' && typeof initMakhraj3D === 'function') setTimeout(initMakhraj3D, 60);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // ===== RULES & TUHFAH =====
+    function renderRules() {
+      const q = (document.getElementById('rulesSearch')?.value || '').trim();
+      const rc = document.getElementById('rulesContainer');
+      rc.innerHTML = RULES_SECTIONS.map(sec => {
+        const items = sec.items.filter(it => !q || (it.t + it.k + it.d + sec.cat).includes(q));
+        if (!items.length) return '';
+        return `<div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-emerald-200 dark:border-slate-800 space-y-3 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-black text-emerald-900 dark:text-amber-300 text-base">${sec.icon} ${sec.cat}</h3><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200">${sec.source}</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${items.map(it => `<div class="p-3.5 rounded-2xl bg-emerald-50/50 dark:bg-slate-800/70 border border-emerald-200/60 dark:border-slate-700 space-y-1">
+            <div class="flex items-start justify-between gap-2"><div class="font-black text-sm text-emerald-950 dark:text-white">${it.t}</div><button onclick="speakText(${JSON.stringify(it.t + '. ' + it.d).replace(/"/g,'&quot;')})" class="text-xs px-2 py-0.5 rounded-lg bg-emerald-700 text-white shrink-0">🔊</button></div>
+            <div class="text-[11px] font-bold text-amber-700 dark:text-amber-300">${it.k}</div>
+            <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">${it.d}</p>
+          </div>`).join('')}</div></div>`;
+      }).join('');
+
+      const tc = document.getElementById('tuhfahContainer');
+      tc.innerHTML = TUHFAT.map(([title, verses, exp]) => {
+        const vs = verses.filter(v => !q || v.includes(q) || title.includes(q) || exp.includes(q));
+        if (!vs.length) return '';
+        return `<div class="bg-white/10 rounded-2xl p-4 border border-amber-300/30 space-y-2">
+          <div class="flex items-center justify-between"><h4 class="font-black text-amber-200 text-sm">${title} (${verses.length} أبيات)</h4><button onclick="speakText(${JSON.stringify(verses.join(' ... ')).replace(/"/g,'&quot;')})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 text-[11px] font-black">🔊 استمعي</button></div>
+          <div class="space-y-1 font-quran text-base sm:text-lg text-white leading-relaxed">${vs.map(v => `<div>${v}</div>`).join('')}</div>
+          <div class="text-[11px] text-emerald-100/90 pt-1 border-t border-white/15"><strong>الشرح الميسر:</strong> ${exp}</div>
+        </div>`;
+      }).join('');
+    }
+
+    // ===== QIRAAT =====
+    function renderQiraat() {
+      const tb = document.getElementById('qiraatCompareBody');
+      tb.innerHTML = QIRAAT.compare.map((row, i) => `<tr class="${i===0?'bg-emerald-900 text-amber-200 font-black':'border-b border-slate-200 dark:border-slate-800 even:bg-slate-50/70 dark:even:bg-slate-800/40'}">${row.map(c => `<td class="p-2.5 text-right">${c}</td>`).join('')}</tr>`).join('');
+      document.getElementById('qHafs').innerHTML = QIRAAT.hafs.map(x => `<li class="p-1.5 rounded-lg bg-emerald-50/60 dark:bg-slate-800">${x}</li>`).join('');
+      document.getElementById('qWarsh').innerHTML = QIRAAT.warsh.map(x => `<li class="p-1.5 rounded-lg bg-amber-50/60 dark:bg-slate-800">${x}</li>`).join('');
+      document.getElementById('qQalun').innerHTML = QIRAAT.qalun.map(x => `<li class="p-1.5 rounded-lg bg-teal-50/60 dark:bg-slate-800">${x}</li>`).join('');
+    }
+
+    // ===== ADHKAR (SEPARATE!) =====
+    let adhkarCat = 'الكل';
+    let adhkarCounts = JSON.parse(localStorage.getItem('aq_adhkar_counts') || '{}');
+    let tasbihN = parseInt(localStorage.getItem('aq_tasbih') || '0');
+    function renderTasbih() { document.getElementById('tasbihCount').textContent = tasbihN; }
+    function incTasbih() { tasbihN++; localStorage.setItem('aq_tasbih', tasbihN); renderTasbih(); }
+    function resetTasbih() { tasbihN = 0; localStorage.setItem('aq_tasbih', 0); renderTasbih(); }
+    function resetAdhkar() { adhkarCounts = {}; localStorage.setItem('aq_adhkar_counts', '{}'); renderAdhkar(); toast('تم تصفير جميع عدادات الأذكار'); }
+    function renderAdhkar() {
+      const cats = ['الكل', ...new Set(ADHKAR.map(a => a.cat))];
+      document.getElementById('adhkarFilters').innerHTML = cats.map(c => `<button onclick="adhkarCat='${c}';renderAdhkar()" class="px-3 py-1.5 rounded-full text-xs font-bold ${adhkarCat===c?'bg-emerald-800 text-amber-200':'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700'}">${c}</button>`).join('');
+      const list = ADHKAR.map((a, i) => ({...a, i})).filter(a => adhkarCat === 'الكل' || a.cat === adhkarCat);
+      document.getElementById('adhkarGrid').innerHTML = list.map(a => {
+        const cur = adhkarCounts[a.i] || 0, done = cur >= a.target;
+        return `<div class="rounded-2xl p-4 border shadow-sm space-y-2 transition-colors ${done?'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500':'bg-white dark:bg-slate-900 border-amber-200/80 dark:border-slate-800'}">
+          <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-black text-emerald-700 dark:text-amber-300">${a.cat} • ${a.src}</span><button onclick="speakText(${JSON.stringify(a.text).replace(/"/g,'&quot;')})" class="text-xs px-2 py-0.5 rounded-lg bg-emerald-700 text-white">🔊</button></div>
+          <p class="font-quran text-base sm:text-lg leading-loose font-bold">${a.text}</p>
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="adhkarCounts[${a.i}]=(adhkarCounts[${a.i}]||0)+1;localStorage.setItem('aq_adhkar_counts',JSON.stringify(adhkarCounts));renderAdhkar()" class="px-4 py-1.5 rounded-xl text-xs font-black ${done?'bg-emerald-600 text-white':'bg-emerald-900 text-amber-200'}">${done?'✅ اكتمل':'اضغطي للعد'} (${cur} / ${a.target})</button>
+            <button onclick="copyText(${JSON.stringify(a.text).replace(/"/g,'&quot;')},'تم نسخ الذكر')" class="text-xs font-bold text-slate-500 hover:text-emerald-700">📋 نسخ</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ===== DUAS (SEPARATE!) =====
+    let duaCat = 'الكل';
+    let favDuas = JSON.parse(localStorage.getItem('aq_fav_duas') || '[]');
+    function toggleFavDua(i) {
+      if (favDuas.includes(i)) favDuas = favDuas.filter(x => x !== i); else favDuas.push(i);
+      localStorage.setItem('aq_fav_duas', JSON.stringify(favDuas)); renderDuas();
+    }
+    function renderDuas() {
+      const q = (document.getElementById('duaSearch')?.value || '').trim();
+      const cats = ['الكل', 'المفضلة ❤️', ...new Set(DUAS.map(d => d.cat))];
+      document.getElementById('duaFilters').innerHTML = cats.map(c => `<button onclick="duaCat='${c}';renderDuas()" class="px-3 py-1.5 rounded-full text-xs font-bold ${duaCat===c?'bg-teal-900 text-amber-200':'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700'}">${c}</button>`).join('');
+      const list = DUAS.map((d, i) => ({...d, i})).filter(d => {
+        const mc = duaCat === 'الكل' || (duaCat === 'المفضلة ❤️' && favDuas.includes(d.i)) || d.cat === duaCat;
+        const mq = !q || (d.text + d.src + d.cat).includes(q);
+        return mc && mq;
+      });
+      document.getElementById('duasGrid').innerHTML = list.map(d => `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-teal-200/80 dark:border-slate-800 shadow-sm space-y-2">
+        <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-black text-teal-700 dark:text-amber-300">${d.cat} • ${d.src}</span>
+          <div class="flex gap-1"><button onclick="toggleFavDua(${d.i})" class="text-sm">${favDuas.includes(d.i)?'❤️':'🤍'}</button><button onclick="speakText(${JSON.stringify(d.text).replace(/"/g,'&quot;')})" class="text-xs px-2 py-0.5 rounded-lg bg-teal-700 text-white">🔊</button></div>
+        </div>
+        <p class="font-quran text-base sm:text-lg leading-loose font-bold">${d.text}</p>
+        <button onclick="copyText(${JSON.stringify(d.text).replace(/"/g,'&quot;')},'تم نسخ الدعاء')" class="text-xs font-bold text-slate-500 hover:text-teal-700">📋 نسخ الدعاء</button>
+      </div>`).join('') || '<div class="text-center text-xs text-slate-500 p-6">لا توجد نتائج مطابقة.</div>';
+    }
+
+    // ===== GROUPS & ANNOUNCEMENTS =====
+    let groups = JSON.parse(localStorage.getItem('aq_groups') || 'null') || [{"id": 1, "name": "حلقة الإتقان لحفظ القرآن (حفص)", "teacher": "أ. أمي الغالية", "riwaya": "حفص عن عاصم", "level": "تأسيس وحفظ", "schedule": "الأحد والثلاثاء • 8:00 م بتوقيت القاهرة", "cap": "25 طالبة", "status": "مفتوح", "link": "https://t.me/", "note": "تسميع + تصحيح تلاوة + مراجعة جزء عمّ"}, {"id": 2, "name": "مقرأة أصول ورش وقالون للمجازات", "teacher": "أ. أمي الغالية", "riwaya": "ورش وقالون", "level": "متقدم / إجازات", "schedule": "الإثنين والخميس • 9:00 م بتوقيت القاهرة", "cap": "15 طالبة", "status": "مفتوح", "link": "https://t.me/", "note": "شرح التحريرات وتدريب عملي بالسند"}, {"id": 3, "name": "دورة شرح تحفة الأطفال للمبتدئات", "teacher": "أ. أمي الغالية", "riwaya": "حفص عن عاصم", "level": "مبتدئات", "schedule": "السبت • 6:00 م بتوقيت القاهرة", "cap": "مفتوح للجميع", "status": "مفتوح", "link": "https://t.me/", "note": "حفظ 61 بيتاً مع التطبيق العملي من قصار السور"}];
+    let anns = JSON.parse(localStorage.getItem('aq_anns') || 'null') || [{"id": 1, "pin": true, "cat": "تسجيل جديد", "date": "2026-12-28", "title": "فتح باب التسجيل في حلقات أكاديمية أهل القرآن الجديدة", "body": "بشرى سارة لطالبات القرآن الكريم! تعلن أكاديمية أهل القرآن عن فتح باب التسجيل في حلقات التأسيس، الحفظ، وتصحيح التلاوة، ودورة تحفة الأطفال المجانية. سارعي بحجز مكانك عبر روابط المقارئ."}, {"id": 2, "pin": false, "cat": "إجازة", "date": "2026-12-28", "title": "موعد اختبارات الإجازة في متن تحفة الأطفال", "body": "على الطالبات الراغبات في نيل الإجازة بالسند المتصل مراجعة الأبيات الـ 61 كاملة والاستعداد للاختبار الشفهي مع المعلمة، وسيتم إصدار الشهادات والإجازات الفاخرة فور الاجتياز بإذن الله."}];
+    function renderGroups() {
+      document.getElementById('groupsList').innerHTML = groups.map(g => `<div class="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 space-y-1.5">
+        <div class="flex items-start justify-between gap-2"><div><div class="font-black text-sm text-emerald-950 dark:text-amber-200">${g.name}</div><div class="text-[11px] text-slate-500">${g.riwaya} • ${g.schedule} • ${g.cap}</div></div><button onclick="groups=groups.filter(x=>x.id!==${g.id});localStorage.setItem('aq_groups',JSON.stringify(groups));renderGroups()" class="text-xs text-rose-600 font-bold">حذف</button></div>
+        <div class="text-xs text-slate-700 dark:text-slate-300">${g.note || ''}</div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          ${g.link ? `<a href="${g.link}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-800 text-amber-100 text-[11px] font-black">🔗 دخول المقرأة</a>` : ''}
+          <button onclick="copyText(${JSON.stringify('📢 إعلان مقرأة جديدة — أكاديمية أهل القرآن\n' + g.name + '\nالرواية: ' + g.riwaya + '\nالموعد: ' + g.schedule + '\nالرابط: ' + (g.link||'')).replace(/"/g,'&quot;')},'تم نسخ إعلان المقرأة للمشاركة!')" class="px-3 py-1 rounded-lg bg-amber-400 text-emerald-950 text-[11px] font-black">📋 نسخ إعلان الحلقة</button>
+        </div>
+      </div>`).join('');
+    }
+    function addGroup() {
+      const name = document.getElementById('grpName').value.trim();
+      if (!name) return toast('اكتبي اسم المقرأة أولاً');
+      groups.unshift({ id: Date.now(), name, riwaya: document.getElementById('grpRiwaya').value || 'حفص عن عاصم', schedule: document.getElementById('grpSched').value || 'يُحدد لاحقاً', cap: document.getElementById('grpCap').value || 'مفتوح', link: document.getElementById('grpLink').value.trim(), note: document.getElementById('grpNote').value.trim() });
+      localStorage.setItem('aq_groups', JSON.stringify(groups));
+      ['grpName','grpSched','grpLink','grpNote'].forEach(id => document.getElementById(id).value = '');
+      renderGroups(); toast('تمت إضافة المقرأة بنجاح!');
+    }
+    function renderAnns() {
+      document.getElementById('annList').innerHTML = anns.map(a => `<div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-slate-800 border border-amber-200 dark:border-slate-700 space-y-1">
+        <div class="flex items-center justify-between"><span class="text-[11px] font-black text-amber-800 dark:text-amber-300">📌 ${a.cat} • ${a.date}</span><button onclick="anns=anns.filter(x=>x.id!==${a.id});localStorage.setItem('aq_anns',JSON.stringify(anns));renderAnns()" class="text-xs text-rose-600 font-bold">حذف</button></div>
+        <div class="font-black text-sm">${a.title}</div>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${a.body}</p>
+        <button onclick="copyText(${JSON.stringify('📢 ' + a.title + '\n' + a.body + '\n— أكاديمية أهل القرآن').replace(/"/g,'&quot;')},'تم نسخ الإعلان!')" class="text-[11px] font-black text-emerald-800 dark:text-amber-300">📋 نسخ للنشر على واتساب / تليجرام</button>
+      </div>`).join('');
+    }
+    function addAnnouncement() {
+      const title = document.getElementById('annTitle').value.trim(), body = document.getElementById('annBody').value.trim();
+      if (!title || !body) return toast('اكتبي عنوان الإعلان ونصه');
+      anns.unshift({ id: Date.now(), cat: document.getElementById('annCat').value, date: new Date().toISOString().slice(0,10), title, body });
+      localStorage.setItem('aq_anns', JSON.stringify(anns));
+      document.getElementById('annTitle').value = ''; document.getElementById('annBody').value = '';
+      renderAnns(); toast('تم نشر الإعلان!');
+    }
+
+    // ===== IJAZAT =====
+    let ijazat = JSON.parse(localStorage.getItem('aq_ijazat') || 'null') || [{"id": 1, "name": "نموذج توضيحي — الطالبة المجازة", "type": "إجازة في متن تحفة الأطفال", "riwaya": "حفص عن عاصم", "serial": "AQ-2026-0001", "hijri": "19 رجب 1448هـ", "greg": "2026-12-28", "note": "أتمت حفظ وفهم وتطبيق الـ 61 بيتاً بتقدير ممتاز مع مرتبة الشرف."}];
+    function saveSanad() { localStorage.setItem('aq_sanad', document.getElementById('sanadInput').value); }
+    function loadSanad() { const s = localStorage.getItem('aq_sanad'); if (s) document.getElementById('sanadInput').value = s; }
+    function renderIjazat() {
+      document.getElementById('ijazatList').innerHTML = ijazat.map(x => `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-300/60 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div><div class="font-black text-sm text-emerald-950 dark:text-amber-200">${x.name}</div><div class="text-xs text-slate-500">${x.type} • ${x.riwaya} • ${x.hijri} • <span dir="ltr">${x.serial}</span></div></div>
+        <div class="flex gap-1.5">
+          <button onclick="openCertFor(${JSON.stringify(x.name).replace(/"/g,'&quot;')},${JSON.stringify(x.type).replace(/"/g,'&quot;')},${JSON.stringify(x.riwaya).replace(/"/g,'&quot;')},${JSON.stringify(x.serial).replace(/"/g,'&quot;')},${JSON.stringify(x.hijri).replace(/"/g,'&quot;')})" class="px-3 py-1.5 rounded-xl bg-amber-400 text-emerald-950 text-xs font-black">🏆 طباعة الوثيقة</button>
+          <button onclick="ijazat=ijazat.filter(i=>i.id!==${x.id});localStorage.setItem('aq_ijazat',JSON.stringify(ijazat));renderIjazat()" class="px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
+        </div>
+      </div>`).join('');
+    }
+    function addIjazah() {
+      const name = document.getElementById('ijName').value.trim();
+      if (!name) return toast('اكتبي اسم الطالبة المجازة');
+      const serial = 'AQ-' + new Date().getFullYear() + '-' + String(ijazat.length + 1).padStart(4,'0');
+      ijazat.unshift({ id: Date.now(), name, type: document.getElementById('ijType').value, riwaya: document.getElementById('ijRiwaya').value, hijri: document.getElementById('ijHijri').value, greg: new Date().toISOString().slice(0,10), serial, note: document.getElementById('ijNote').value });
+      localStorage.setItem('aq_ijazat', JSON.stringify(ijazat));
+      document.getElementById('ijName').value = '';
+      renderIjazat(); toast('تم حفظ الإجازة في السجل!');
+    }
+
+    // ===== CERTIFICATES =====
+    function setCertTheme(t) {
+      const el = document.getElementById('printableCert');
+      el.className = 'cert-frame-' + t + ' relative rounded-2xl p-8 sm:p-12 min-w-[780px] max-w-[1050px] mx-auto text-center space-y-5';
+    }
+    function genSerial() {
+      document.getElementById('cSerial').value = 'AQ-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random()*9000);
+      updateCert();
+    }
+    function updateCert() {
+      document.getElementById('outAcademy').textContent = document.getElementById('cAcademy').value;
+      document.getElementById('outTitle').textContent = document.getElementById('cTitle').value;
+      document.getElementById('outStudent').textContent = document.getElementById('cStudent').value;
+      document.getElementById('outRiwaya').textContent = document.getElementById('cRiwaya').value;
+      document.getElementById('outGrade').textContent = document.getElementById('cGrade').value;
+      document.getElementById('outTeacher').textContent = document.getElementById('cTeacher').value;
+      document.getElementById('outHijri').textContent = document.getElementById('cHijri').value;
+      document.getElementById('outGreg').textContent = document.getElementById('cGreg').value;
+      document.getElementById('outSerial').textContent = document.getElementById('cSerial').value;
+      document.getElementById('outBody').textContent = document.getElementById('cBody').value;
+    }
+    function openCertFor(name, title, riwaya, serial, hijri) {
+      document.getElementById('cStudent').value = name;
+      if (title) document.getElementById('cTitle').value = title;
+      if (riwaya) document.getElementById('cRiwaya').value = riwaya;
+      if (serial) document.getElementById('cSerial').value = serial;
+      if (hijri) document.getElementById('cHijri').value = hijri;
+      updateCert(); switchTab('certs');
+    }
+
+    // ===== CD LOCAL UPLOAD =====
+    let tracks = [];
+    function handleAudioUpload(ev) {
+      const files = Array.from(ev.target.files || []);
+      files.forEach(f => tracks.push({ name: f.name, url: URL.createObjectURL(f) }));
+      renderPlaylist();
+      if (tracks.length) playTrack(tracks.length - files.length);
+    }
+    function renderPlaylist() {
+      document.getElementById('cdPlaylist').innerHTML = tracks.map((t, i) => `<button onclick="playTrack(${i})" class="w-full text-right px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center justify-between"><span>🎵 ${t.name}</span><span class="text-amber-300">تشغيل</span></button>`).join('');
+    }
+    function playTrack(i) {
+      const a = document.getElementById('cdAudio');
+      a.src = tracks[i].url; a.play();
+      document.getElementById('cdNowTitle').textContent = 'يعمل الآن: ' + tracks[i].name;
+    }
+
+    // ===== LIVE CALL ROOM (JITSI MEET) =====
+    function getLiveUrl() {
+      const raw = (document.getElementById('liveRoomInput')?.value || 'AhlAlQuran-Maqraa-1').trim().replace(/[^a-zA-Z0-9_-]/g, '-');
+      return 'https://meet.jit.si/' + (raw || 'AhlAlQuran-Maqraa-1');
+    }
+    function syncLivePreview() {
+      const u = getLiveUrl();
+      const pv = document.getElementById('liveUrlPreview');
+      const a = document.getElementById('liveDirectAnchor');
+      if (pv) pv.textContent = u;
+      if (a) a.href = u;
+    }
+    function openLiveExternal() {
+      syncLivePreview();
+      const u = getLiveUrl();
+      window.open(u, '_blank', 'noopener,noreferrer');
+      toast('جاري فتح غرفة المكالمة في نافذة جديدة!');
+    }
+    function startLiveCall() { openLiveExternal(); }
+    function stopLiveCall() {}
+    document.getElementById('liveRoomInput')?.addEventListener('input', syncLivePreview);
+    function copyLiveLink() { copyText(getLiveUrl(), 'تم نسخ رابط المكالمة اللايف للطالبات!'); }
+
+    // ===== BUILT-IN PDF LIBRARY WITH INDEXEDDB + CLOUD URLS =====
+    let bookUrls = JSON.parse(localStorage.getItem('aq_book_urls') || '{}');
+    let savedPdfKeys = new Set();
+    let pickingBookIdx = null;
+    let pdfDb = null;
+    let currentBlobUrl = null;
+    function openPdfDb() {
+      return new Promise(res => {
+        if (!window.indexedDB) return res(null);
+        const req = indexedDB.open('AhlAlQuranPDFs', 1);
+        req.onupgradeneeded = e => e.target.result.createObjectStore('pdfs');
+        req.onsuccess = e => { pdfDb = e.target.result; refreshSavedPdfKeys().then(() => res(pdfDb)); };
+        req.onerror = () => res(null);
+      });
+    }
+    function refreshSavedPdfKeys() {
+      return new Promise(res => {
+        if (!pdfDb) return res();
+        const tx = pdfDb.transaction('pdfs', 'readonly').objectStore('pdfs').getAllKeys();
+        tx.onsuccess = () => { savedPdfKeys = new Set(tx.result || []); renderBooks(); res(); };
+        tx.onerror = () => res();
+      });
+    }
+    function pickBookPdf(i) { pickingBookIdx = i; document.getElementById('bookPdfPicker').click(); }
+    function handleBookPdfPick(ev) {
+      const file = ev.target.files?.[0];
+      if (!file || pickingBookIdx === null) return;
+      if (!pdfDb) {
+        const url = URL.createObjectURL(file);
+        openPdfModal(BOOKS[pickingBookIdx][1], url);
+        return;
+      }
+      const tx = pdfDb.transaction('pdfs', 'readwrite');
+      tx.objectStore('pdfs').put(file, String(pickingBookIdx));
+      tx.oncomplete = () => {
+        savedPdfKeys.add(String(pickingBookIdx));
+        renderBooks();
+        toast('تم حفظ الكتاب في مكتبتكِ المحلية!');
+        openBookPdf(pickingBookIdx);
+      };
+      ev.target.value = '';
+    }
+    function openBookPdf(i) {
+      const key = String(i);
+      if (pdfDb && savedPdfKeys.has(key)) {
+        const req = pdfDb.transaction('pdfs', 'readonly').objectStore('pdfs').get(key);
+        req.onsuccess = () => {
+          if (!req.result) return toast('ملف الكتاب غير موجود، اختاريه من جديد');
+          if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+          currentBlobUrl = URL.createObjectURL(req.result);
+          openPdfModal(BOOKS[i][1], currentBlobUrl);
+        };
+        return;
+      }
+      if (bookUrls[key]) {
+        let u = bookUrls[key];
+        const m = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+        if (m) u = 'https://drive.google.com/file/d/' + m[1] + '/preview';
+        openPdfModal(BOOKS[i][1], u);
+        return;
+      }
+      toast('اضغطي «اختاري PDF» أو «رابط سحابي» أولاً');
+    }
+    function setBookUrl(i) {
+      const cur = bookUrls[String(i)] || '';
+      const u = prompt('الصقي رابط الكتاب من Google Drive أو Firebase Storage:', cur);
+      if (u === null) return;
+      if (u.trim()) bookUrls[String(i)] = u.trim(); else delete bookUrls[String(i)];
+      localStorage.setItem('aq_book_urls', JSON.stringify(bookUrls));
+      renderBooks();
+      toast('تم حفظ رابط الكتاب!');
+    }
+    function openPdfModal(title, url) {
+      document.getElementById('pdfModalTitle').textContent = '📖 ' + title;
+      document.getElementById('pdfFrame').src = url;
+      document.getElementById('pdfExternalLink').href = url;
+      const m = document.getElementById('pdfModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closePdfModal() {
+      document.getElementById('pdfFrame').src = '';
+      const m = document.getElementById('pdfModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function jumpBookTab(cat) {
+      if (cat.includes('القراءات')) switchTab('qiraat');
+      else if (cat.includes('الأذكار')) switchTab('adhkar');
+      else if (cat.includes('الأدعية')) switchTab('duas');
+      else if (cat.includes('طلب العلم')) switchTab('home');
+      else switchTab('rules');
+    }
+    function renderBooks() {
+      const q = (document.getElementById('bookSearch')?.value || '').trim();
+      const cntEl = document.getElementById('pdfSavedCount');
+      if (cntEl) cntEl.textContent = `مربوط للقراءة: ${new Set([...savedPdfKeys, ...Object.keys(bookUrls)]).size} / ${BOOKS.length}`;
+      const filtered = BOOKS.map((b, idx) => ({ b, idx })).filter(({ b }) => !q || b.join(' ').includes(q));
+      document.getElementById('booksGrid').innerHTML = filtered.map(({ b, idx }) => {
+        const hasFile = savedPdfKeys.has(String(idx));
+        const hasUrl = !!bookUrls[String(idx)];
+        return `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border ${hasFile||hasUrl?'border-emerald-500':'border-emerald-200 dark:border-slate-800'} space-y-2 shadow-sm flex flex-col justify-between">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between"><span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-900 dark:text-amber-200">${b[0]}</span><span class="text-[11px] font-bold ${hasFile||hasUrl?'text-emerald-600':'text-slate-400'}">${hasFile?'✅ محفوظ':hasUrl?'☁️ مربوط':'#'+(idx+1)}</span></div>
+            <div class="font-black text-sm text-emerald-950 dark:text-white">${b[1]}</div>
+            <div class="text-[11px] font-bold text-amber-700 dark:text-amber-300">${b[2]}</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${b[3]}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            ${(hasFile||hasUrl)?`<button onclick="openBookPdf(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-black">📖 افتحي PDF</button>`:''}
+            <button onclick="pickBookPdf(${idx})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 text-[11px] font-black">📂 ${hasFile?'تبديل PDF':'اختاري PDF'}</button>
+            <button onclick="setBookUrl(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-[11px] font-bold">🔗 رابط سحابي</button>
+            <button onclick="jumpBookTab(${JSON.stringify(b[0]).replace(/"/g,'&quot;')})" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-900 dark:text-amber-200 text-[11px] font-bold">📝 الملخص</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    openPdfDb();
+
+    // ===== QUIZ =====
+    let qScore = 0, qAnswered = 0;
+    function renderQuiz() {
+      document.getElementById('quizBox').innerHTML = QUIZ.map((item, idx) => `<div class="p-4 rounded-2xl bg-emerald-50/40 dark:bg-slate-800/70 border border-emerald-200/70 dark:border-slate-700 space-y-2.5" id="qcard-${idx}">
+        <div class="font-black text-sm">${idx+1}) ${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${item.opts.map((o, oi) => `<button onclick="ansQuiz(${idx},${oi},this)" class="qopt-${idx} text-right px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold hover:border-emerald-500">${o}</button>`).join('')}</div>
+        <div id="qex-${idx}" class="hidden text-xs font-bold p-2.5 rounded-xl bg-amber-100/80 dark:bg-amber-900/40 text-amber-950 dark:text-amber-200"></div>
+      </div>`).join('');
+    }
+    function ansQuiz(idx, oi, btn) {
+      if (btn.dataset.done) return;
+      document.querySelectorAll('.qopt-' + idx).forEach(b => b.dataset.done = '1');
+      const item = QUIZ[idx]; qAnswered++;
+      if (oi === item.ans) { qScore++; btn.classList.add('!bg-emerald-600','!text-white'); }
+      else { btn.classList.add('!bg-rose-600','!text-white'); }
+      const ex = document.getElementById('qex-' + idx);
+      ex.textContent = (oi === item.ans ? '✅ أحسنتِ! ' : '❌ الصحيح: ' + item.opts[item.ans] + ' — ') + item.ex;
+      ex.classList.remove('hidden');
+      document.getElementById('quizScore').textContent = `النتيجة: ${qScore} / ${qAnswered}`;
+    }
+
+    // ===== STUDENTS =====
+    let students = JSON.parse(localStorage.getItem('aq_students') || 'null') || [{"id": 1, "name": "فاطمة أحمد", "group": "حلقة الإتقان لحفظ القرآن (حفص)", "progress": "سورة النبأ (الجزء 30)", "grade": "ممتاز ⭐", "note": "إتقان في القلقلة والمدود"}, {"id": 2, "name": "مريم خالد", "group": "دورة شرح تحفة الأطفال", "progress": "حفظت 40 بيتاً", "grade": "جيد جداً", "note": "تحتاج تثبيت أحكام اللامات"}];
+    function renderStudents() {
+      document.getElementById('studentsList').innerHTML = students.map(s => `<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+        <div><div class="font-black text-sm">${s.name}</div><div class="text-xs text-slate-500">${s.group} • ${s.progress} • ${s.grade}</div></div>
+        <div class="flex gap-1.5">
+          <button onclick="openCertFor(${JSON.stringify(s.name).replace(/"/g,'&quot;')},'شهادة شكر وتقدير وإتقان',${JSON.stringify(s.progress).replace(/"/g,'&quot;')},'','')" class="px-3 py-1 rounded-xl bg-amber-400 text-emerald-950 text-xs font-black">🏆 إصدار شهادة لها</button>
+          <button onclick="students=students.filter(x=>x.id!==${s.id});localStorage.setItem('aq_students',JSON.stringify(students));renderStudents()" class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">حذف</button>
+        </div>
+      </div>`).join('');
+    }
+    function addStudent() {
+      const name = document.getElementById('stName').value.trim();
+      if (!name) return toast('اكتبي اسم الطالبة');
+      students.unshift({ id: Date.now(), name, group: document.getElementById('stGroup').value || 'أكاديمية أهل القرآن', progress: document.getElementById('stProg').value || 'مقرر التجويد', grade: document.getElementById('stGrade').value || 'ممتاز ⭐' });
+      localStorage.setItem('aq_students', JSON.stringify(students));
+      ['stName','stProg','stGrade'].forEach(id => document.getElementById(id).value = '');
+      renderStudents(); toast('تمت إضافة الطالبة!');
+    }
+
+    // ===== 3D MAKHARIJ ENGINE =====
+    const M3D_POINTS = [
+      { id:'aqsa_halq',  name:'أقصى الحلق',  letters:'ء ، هـ',          color:'#f43f5e', x:-24, y:102, desc:'أبعد نقطة في الحلق مما يلي الصدر (عند الوترين الصوتيين).', ex:'﴿يَنْأَوْنَ﴾ ، ﴿مِنْ هَادٍ﴾', nasal:false },
+      { id:'wasat_halq', name:'وسط الحلق',   letters:'ع ، ح',           color:'#fb923c', x:-28, y:62,  desc:'منتصف الحلق مقابل لسان المزمار.', ex:'﴿يَنْعِقُ﴾ ، ﴿مِنْ حَكِيمٍ﴾', nasal:false },
+      { id:'adna_halq',  name:'أدنى الحلق',  letters:'غ ، خ',           color:'#facc15', x:-20, y:24,  desc:'أقرب منطقة في الحلق مما يلي الفم وجذر اللسان.', ex:'﴿مِنْ غِلٍّ﴾ ، ﴿مِنْ خَوْفٍ﴾', nasal:false },
+      { id:'aqsa_lisan', name:'أقصى اللسان', letters:'ق ، ك',           color:'#a3e635', x:2,   y:14,  desc:'القاف مع الحنك اللحمي، والكاف بعدها مع الحنك العظمي.', ex:'﴿قُلْ﴾ ، ﴿كِتَابٌ﴾', nasal:false },
+      { id:'wasat_lisan',name:'وسط اللسان',  letters:'ج ، ش ، ي',       color:'#22d3ee', x:36,  y:8,   desc:'الحروف الشجرية من وسط اللسان مع الحنك الأعلى.', ex:'﴿جَنَّةٍ﴾ ، ﴿الشَّمْسِ﴾', nasal:false },
+      { id:'hafat_lisan',name:'حافة اللسان', letters:'ض ، ل',           color:'#38bdf8', x:56,  y:18,  desc:'الضاد من إحدى حافتي اللسان مع الأضراس العليا، واللام من أدنى الحافة.', ex:'﴿الضَّالِّينَ﴾ ، ﴿لَيْلٍ﴾', nasal:false },
+      { id:'taraf_lisan',name:'طرف اللسان',  letters:'ن،ر،ط،د،ت،ص،ز،س،ظ،ذ،ث', color:'#818cf8', x:84, y:16, desc:'النطعية والصفير واللثوية والنون والراء من طرف اللسان واللثة والأسنان.', ex:'﴿الصِّرَاطَ﴾ ، ﴿الذَّاكِرِينَ﴾', nasal:false },
+      { id:'shafatan',   name:'الشفتان',     letters:'ف ، ب ، م ، و',   color:'#e879f9', x:112, y:18,  desc:'انطباق الشفتين (ب، م، و) أو بطن الشفة السفلى مع الثنايا العليا (ف).', ex:'﴿فَمَن﴾ ، ﴿بِسْمِ﴾', nasal:false },
+      { id:'khayshum',   name:'الخيشوم',     letters:'الغنة (نّ ، مّ)', color:'#34d399', x:54,  y:-44, desc:'التجويف الأنفي أعلى الأنف؛ يخرج منه صوت الغنة.', ex:'﴿إِنَّ﴾ ، ﴿ثُمَّ﴾', nasal:true },
+      { id:'jawf',       name:'الجوف',       letters:'ا ، و ، ي (مد)',  color:'#fde047', x:26,  y:-8,  desc:'الخلاء الممتد داخل الحلق والفم لحروف المد الثلاثة.', ex:'﴿نُوحِيهَا﴾', nasal:false }
+    ];
+    let m3dSelected='aqsa_halq', m3dRotX=0.06, m3dRotY=-0.18, m3dZoom=1, m3dAuto=false, m3dDragging=false, m3dLX=0, m3dLY=0, m3dInited=false, m3dPulse=0;
+    function selectM3d(id) {
+      m3dSelected = id;
+      const pt = M3D_POINTS.find(p => p.id === id);
+      if (pt) {
+        document.getElementById('m3dTitle').textContent = pt.name;
+        document.getElementById('m3dLetters').textContent = pt.letters;
+        document.getElementById('m3dDesc').textContent = pt.desc;
+        document.getElementById('m3dEx').textContent = 'مثال: ' + pt.ex;
+      }
+      renderM3dChips();
+    }
+    function speakM3d() { const pt = M3D_POINTS.find(p => p.id === m3dSelected); if (pt) speakAr(pt.name + '، وحروفه: ' + pt.letters); }
+    function renderM3dChips() {
+      document.getElementById('m3dChips').innerHTML = M3D_POINTS.map(p => {
+        const act = p.id === m3dSelected;
+        return `<button onclick="selectM3d('${p.id}')" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition" style="${act?'background:'+p.color+';color:#0f172a;border-color:#fff':'background:rgba(255,255,255,0.08);color:#e2e8f0;border-color:rgba(255,255,255,0.18)'}">${p.name}</button>`;
+      }).join('');
+    }
+    function p3(x,y,z,cw,ch) {
+      const cy=Math.cos(m3dRotY), sy=Math.sin(m3dRotY), x1=x*cy-z*sy, z1=x*sy+z*cy;
+      const cx=Math.cos(m3dRotX), sx=Math.sin(m3dRotX), y2=y*cx-z1*sx, z2=y*sx+z1*cx;
+      const d=520, s=(d/(d-z2))*m3dZoom*(Math.min(cw,ch)/290);
+      return { x:cw*0.48+x1*s, y:ch*0.49+y2*s, s };
+    }
+    function drawPoly3D(ctx, pts, z, fill, stroke, lw, cw, ch, extrude=0, sideColor=null) {
+      if (extrude>0 && sideColor) {
+        ctx.fillStyle = sideColor;
+        for (let i=0;i<pts.length;i++) {
+          const a=pts[i], b=pts[(i+1)%pts.length];
+          const p1=p3(a[0],a[1],z,cw,ch), p2=p3(b[0],b[1],z,cw,ch), p3b=p3(b[0],b[1],z-extrude,cw,ch), p4b=p3(a[0],a[1],z-extrude,cw,ch);
+          ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.lineTo(p3b.x,p3b.y); ctx.lineTo(p4b.x,p4b.y); ctx.closePath(); ctx.fill();
+        }
+      }
+      ctx.beginPath(); pts.forEach((pt,i)=>{ const pr=p3(pt[0],pt[1],z,cw,ch); i===0?ctx.moveTo(pr.x,pr.y):ctx.lineTo(pr.x,pr.y); }); ctx.closePath();
+      if (fill) { ctx.fillStyle=fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle=stroke; ctx.lineWidth=lw||1.5; ctx.stroke(); }
+    }
+    function drawMakhraj3D() {
+      const canvas = document.getElementById('makhraj3dCanvas');
+      if (!canvas || canvas.offsetParent === null) { requestAnimationFrame(drawMakhraj3D); return; }
+      const ctx = canvas.getContext('2d'), cw=canvas.width, ch=canvas.height;
+      m3dPulse += 0.08;
+      if (m3dAuto && !m3dDragging) m3dRotY = -0.18 + Math.sin(m3dPulse*0.25)*0.42;
+      ctx.clearRect(0,0,cw,ch);
+      const bg=ctx.createRadialGradient(cw*0.5,ch*0.45,30,cw*0.5,ch*0.5,cw*0.65); bg.addColorStop(0,'#0f2933'); bg.addColorStop(1,'#020617'); ctx.fillStyle=bg; ctx.fillRect(0,0,cw,ch);
+      const headPts=[[-68,126],[-72,65],[-86,18],[-98,-28],[-90,-78],[-62,-110],[-10,-120],[45,-108],[76,-80],[82,-52],[106,-12],[116,-2],[108,6],[96,8],[108,14],[116,18],[106,22],[98,25],[110,30],[114,36],[102,42],[104,58],[94,72],[68,76],[24,78],[12,126]];
+      drawPoly3D(ctx,headPts,10,'#e8b48c','#8c5a3c',2.2,cw,ch,36,'#b77f59');
+      drawPoly3D(ctx,[[-88,-26],[-98,-42],[-96,-80],[-65,-114],[-8,-124],[48,-112],[78,-82],[68,-74],[32,-96],[-18,-102],[-56,-82],[-72,-46]],12,'#292524','#1c1917',1.5,cw,ch,14,'#1c1917');
+      const eye=p3(58,-56,14,cw,ch); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(eye.x,eye.y,8*eye.s,4.5*eye.s,-0.1,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#1e293b'; ctx.beginPath(); ctx.arc(eye.x+2*eye.s,eye.y,3*eye.s,0,Math.PI*2); ctx.fill();
+      drawPoly3D(ctx,[[-64,-18],[-64,-68],[-38,-96],[12,-98],[52,-82],[62,-62],[28,-60],[-14,-56],[-42,-36]],13,'#3b2427','#6b3b3e',1.2,cw,ch);
+      drawPoly3D(ctx,[[-30,-30],[-16,-54],[22,-60],[64,-48],[88,-24],[104,-2],[90,4],[44,-10],[4,-16],[-18,-14]],14,m3dSelected==='khayshum'?'#059669':'#7f2d45',m3dSelected==='khayshum'?'#6ee7b7':'#fb7185',2,cw,ch);
+      drawPoly3D(ctx,[[-42,122],[-42,46],[-38,6],[-24,-16],[-6,-16],[-4,12],[-8,52],[-6,122]],14,m3dSelected.includes('halq')?'#9f1239':'#641e2e','#fda4af',1.8,cw,ch);
+      drawPoly3D(ctx,[[-8,-10],[20,-18],[58,-14],[92,6],[96,20],[72,26],[30,26],[-4,16]],14,m3dSelected==='jawf'?'#854d0e':'#581c2c','#fde047',1.4,cw,ch);
+      drawPoly3D(ctx,[[-12,-16],[12,-20],[48,-18],[84,-2],[92,10],[82,10],[50,-8],[16,-12],[-6,2]],16,'#f9a8d4','#be185d',1.4,cw,ch);
+      drawPoly3D(ctx,[[88,6],[95,6],[95,16],[89,16]],18,'#f8fafc','#94a3b8',1.2,cw,ch);
+      drawPoly3D(ctx,[[88,22],[95,22],[95,31],[89,31]],18,'#f8fafc','#94a3b8',1.2,cw,ch);
+      const lift=m3dSelected.includes('lisan')?Math.sin(m3dPulse*1.4)*3.5:0;
+      drawPoly3D(ctx,[[-6,62],[-8,34],[2,12-lift],[22,4-lift],[46,2-lift],[72,10-lift],[88,16-lift],[82,26],[62,34],[30,44],[6,56]],17,m3dSelected.includes('lisan')?'#f43f5e':'#e11d48','#fecdd3',2,cw,ch,12,'#9f1239');
+      drawPoly3D(ctx,[[96,8],[116,16],[108,21],[95,18]],19,m3dSelected==='shafatan'?'#e879f9':'#db2777','#fdf2f8',1.5,cw,ch);
+      drawPoly3D(ctx,[[96,22],[112,28],[108,36],[95,31]],19,m3dSelected==='shafatan'?'#e879f9':'#db2777','#fdf2f8',1.5,cw,ch);
+      const organLabels=[['الأنف/الخيشوم',46,-66,'#a7f3d0'],['الحنك الأعلى',32,-26,'#fbcfe8'],['اللسان',40,32,'#fecdd3'],['الأسنان',96,44,'#e2e8f0'],['الحلق',-56,68,'#fde68a']];
+      ctx.font='bold 11px Cairo, sans-serif'; ctx.textAlign='center';
+      organLabels.forEach(ol=>{ const p=p3(ol[1],ol[2],20,cw,ch); ctx.fillStyle='rgba(2,6,23,0.7)'; ctx.fillRect(p.x-38,p.y-10,76,16); ctx.fillStyle=ol[3]; ctx.fillText(ol[0],p.x,p.y+2); });
+      const sel=M3D_POINTS.find(p=>p.id===m3dSelected);
+      if (sel) {
+        const st=sel.nasal?[[-24,96],[sel.x,sel.y],[82,-22],[112,-2]]:[[sel.x,sel.y],[Math.max(sel.x,26),12],[114,20]];
+        for(let k=0;k<5;k++){ const t=((m3dPulse*0.28+k*0.2)%1), i=Math.min(st.length-2,Math.floor(t*(st.length-1))), lt=t*(st.length-1)-i; const ap=p3(st[i][0]+(st[i+1][0]-st[i][0])*lt,st[i][1]+(st[i+1][1]-st[i][1])*lt,22,cw,ch); ctx.fillStyle=sel.color; ctx.beginPath(); ctx.arc(ap.x,ap.y,4.5*ap.s,0,Math.PI*2); ctx.fill(); }
+      }
+      M3D_POINTS.forEach(pt=>{ const isSel=pt.id===m3dSelected, pr=p3(pt.x,pt.y,21,cw,ch), r=(isSel?11+Math.sin(m3dPulse)*2.5:6.5)*Math.min(1.25,pr.s); ctx.fillStyle=pt.color; ctx.beginPath(); ctx.arc(pr.x,pr.y,r,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=isSel?2.8:1.2; ctx.stroke(); if(isSel){ ctx.font='bold 13px Cairo, sans-serif'; ctx.fillStyle='#020617'; ctx.fillRect(pr.x-46,pr.y-r-24,92,20); ctx.strokeStyle=pt.color; ctx.strokeRect(pr.x-46,pr.y-r-24,92,20); ctx.fillStyle='#fef08a'; ctx.fillText(pt.name,pr.x,pr.y-r-9); } });
+      requestAnimationFrame(drawMakhraj3D);
+    }
+    function initMakhraj3D() {
+      renderM3dChips(); selectM3d(m3dSelected);
+      if (m3dInited) return; m3dInited = true;
+      const c = document.getElementById('makhraj3dCanvas');
+      c.addEventListener('pointerdown', e=>{ m3dDragging=true; m3dLX=e.clientX; m3dLY=e.clientY; const rect=c.getBoundingClientRect(), mx=(e.clientX-rect.left)*(c.width/rect.width), my=(e.clientY-rect.top)*(c.height/rect.height); for(const pt of M3D_POINTS){ const p=p3(pt.x,pt.y,21,c.width,c.height); if(Math.hypot(mx-p.x,my-p.y)<22){selectM3d(pt.id);break;} } });
+      window.addEventListener('pointermove', e=>{ if(!m3dDragging)return; m3dRotY=Math.max(-0.95,Math.min(0.95,m3dRotY+(e.clientX-m3dLX)*0.01)); m3dRotX=Math.max(-0.55,Math.min(0.55,m3dRotX+(e.clientY-m3dLY)*0.008)); m3dLX=e.clientX; m3dLY=e.clientY; });
+      window.addEventListener('pointerup', ()=>m3dDragging=false);
+      drawMakhraj3D();
+    }
+
+    
+
+    // INIT
+    renderRules(); renderQiraat(); renderTasbih(); renderAdhkar(); renderDuas();
+    renderGroups(); renderAnns(); loadSanad(); renderIjazat(); updateCert();
+    renderBooks(); renderQuiz(); renderStudents();
+  </script>
+
+<style>
+#momBtn{position:fixed;bottom:14px;left:14px;z-index:9000;background:#064e3b;color:#fde68a;border:2px solid #fbbf24;border-radius:99px;padding:8px 16px;font-weight:800}
+#momDlg{border:2px solid #fbbf24;border-radius:18px;padding:20px;width:min(320px,90vw);color:#064e3b}
+#momDlg input{display:block;width:100%;margin:8px 0;padding:9px;border:1px solid #a7f3d0;border-radius:10px}
+#momDlg button{padding:8px 16px;border-radius:10px;background:#064e3b;color:#fde68a;font-weight:800}
+body:not(.mom) #groupsList button[onclick^="groups="],body:not(.mom) #annList button[onclick^="anns="]{display:none}
+@media print{#momBtn{display:none}}
+</style>
+<button id="momBtn" type="button">دخول المعلمة</button>
+<dialog id="momDlg" dir="rtl"><b>دخول المعلمة</b>
+<input id="momMail" type="email" placeholder="الإيميل" dir="ltr">
+<input id="momPass" type="password" placeholder="كلمة السر" dir="ltr">
+<button id="momGo" type="button">دخول</button> <button id="momX" type="button">إلغاء</button></dialog>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const {initializeApp}=await import(V+'app.js');
+const A=await import(V+'auth.js'), F=await import(V+'firestore.js');
+const app=initializeApp({apiKey:"AIzaSyBDm1HG4UE6OzJn9g3N8a9hECRqSnbSWug",authDomain:"ahl-alquran-academy.firebaseapp.com",projectId:"ahl-alquran-academy",storageBucket:"ahl-alquran-academy.firebasestorage.app",messagingSenderId:"369851561759",appId:"1:369851561759:web:35e811b8620941c300a22a"});
+const auth=A.getAuth(app), db=F.getFirestore(app), UID='9mw7E0NxxIfWitYGOKdihDMxyoD2';
+const $=id=>document.getElementById(id), proto=Storage.prototype.setItem, raw=proto.bind(localStorage);
+let mom=false, subs=[];
+const C={
+ aq_groups:{n:'maqari',set:v=>{groups=v;renderGroups()},pub:true},
+ aq_anns:{n:'announcements',set:v=>{anns=v;renderAnns()},pub:true},
+ aq_students:{n:'students',set:v=>{students=v;renderStudents()}},
+ aq_ijazat:{n:'ijazat',set:v=>{ijazat=v;renderIjazat()}}};
+const fail=e=>{console.error(e);toast('تعذر الحفظ أو التحميل، تأكدي من الإنترنت')};
+// items the teacher added on this device before signing in (sample rows have small ids)
+const local={};
+for(const k in C) local[k]=JSON.parse(localStorage.getItem(k)||'[]').filter(x=>x.id>1e6);
+function listen(k){
+  const c=C[k]; let first=true;
+  subs.push(F.onSnapshot(F.collection(db,c.n),snap=>{
+    c.ids=snap.docs.map(d=>d.id);
+    const list=snap.docs.map(d=>d.data()).sort((a,b)=>b.id-a.id);
+    if(first&&mom&&!list.length&&local[k].length){first=false;local[k].forEach(x=>F.setDoc(F.doc(db,c.n,String(x.id)),x).catch(fail));return;}
+    first=false; raw(k,JSON.stringify(list)); c.set(list);
+  },fail));
+}
+Storage.prototype.setItem=function(k,v){
+  proto.call(this,k,v); const c=C[k]; if(!c||!mom||this!==localStorage) return;
+  const list=JSON.parse(v), keep=list.map(x=>String(x.id));
+  list.forEach(x=>F.setDoc(F.doc(db,c.n,String(x.id)),x).catch(fail));
+  (c.ids||[]).filter(i=>!keep.includes(i)).forEach(i=>F.deleteDoc(F.doc(db,c.n,i)).catch(fail));
+};
+for(const f of ['addGroup','addAnnouncement','addStudent','addIjazah']){
+  const orig=window[f]; window[f]=(...a)=>mom?orig(...a):toast('سجلي دخول المعلمة أولاً');
+}
+A.onAuthStateChanged(auth,u=>{
+  mom=u?.uid===UID; document.body.classList.toggle('mom',mom);
+  $('momBtn').textContent=mom?'خروج المعلمة':'دخول المعلمة';
+  subs.forEach(s=>s()); subs=[];
+  for(const k in C){ if(C[k].pub||mom) listen(k); else C[k].set([]); }
+});
+$('momBtn').onclick=()=>mom?A.signOut(auth):$('momDlg').showModal();
+$('momX').onclick=()=>$('momDlg').close();
+$('momGo').onclick=()=>A.signInWithEmailAndPassword(auth,$('momMail').value.trim(),$('momPass').value)
+  .then(()=>{$('momDlg').close();$('momPass').value='';toast('أهلاً بكِ')})
+  .catch(()=>{$('momDlg').close();toast('الإيميل أو كلمة السر غير صحيحة')});
+</script>
+</body>
+</html>
