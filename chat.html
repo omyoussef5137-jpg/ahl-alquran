@@ -52,7 +52,7 @@ function open(){
 $('room').onchange=open;
 const send=()=>{const t=$('txt').value.trim();if(!t)return;$('txt').value='';
   F.addDoc(F.collection(db,'rooms',$('room').value,'messages'),{uid:me,name:myName,text:t,at:F.serverTimestamp()}).catch(fail)};
-$('send').onclick=send; $('txt').onkeydown=e=>e.key==='Enter'&&send();
+$('send').onclick=send; $('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)send()};
 A.onAuthStateChanged(auth,u=>{
   stop(); me=u?.uid; $('auth').hidden=!!u; $('out').hidden=!u;
   $('room').hidden=$('bar').hidden=$('live').hidden=true; $('msgs').replaceChildren(); $('pending').replaceChildren(); note('');
